@@ -25,6 +25,8 @@ export const BASELINE_POLICY_IDS = [
   'P-105',
   'P-106',
   'P-107',
+  'P-108',
+  'P-109',
 ] as const;
 export type BaselinePolicyId = (typeof BASELINE_POLICY_IDS)[number];
 

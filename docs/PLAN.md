@@ -1,6 +1,12 @@
 # AssistIQ Portfolio — Build Plan
 
-**Status:** Phase 0 in progress · **Owner:** Kashif Merchant · **Last updated:** 2026-07-14
+**Status:** Phase 2 (integration) complete — Phase 3 QA/ship in progress · **Owner:** Kashif Merchant · **Last updated:** 2026-07-14
+
+> Phase-1 note: lanes C/D/E returned clean; lanes A/B/F landed their work but stalled before
+> reporting; a post-barrier alignment agent (G) wired the seams and drove the repo green
+> (76 unit tests, all eval gates, browser smoke incl. kill switch). Integration then formalized
+> P-108/P-109 into contracts, added `?scenario=`/`?tab=` deep links + testids, captured all 20
+> screenshots, and rebuilt deck/PDFs/one-pager with real assets.
 
 This plan is re-read between phases. If reality diverges, this file is updated first.
 

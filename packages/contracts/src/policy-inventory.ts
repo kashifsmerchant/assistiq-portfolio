@@ -236,6 +236,48 @@ when { principal.sessionAuthenticated == true && input.userConfirmed == true };`
     cedarSource: `permit (principal, action == Action::"knowledge-mcp___search_plan_docs", resource)
 when { principal.sessionAuthenticated == true };`,
   },
+  {
+    id: 'P-108',
+    effect: 'permit',
+    tools: [TOOLS.orderReplacement],
+    conditions: [
+      { op: 'eq', attr: 'principal.sessionAuthenticated', value: true },
+      { op: 'containsFrom', attr: 'principal.ownedCardIds', from: 'input.cardId' },
+      { op: 'eq', attr: 'input.followsConfirmedReport', value: true },
+    ],
+    enabled: true,
+    validationMode: 'enforce',
+    canonical: false,
+    plainEnglish:
+      'A replacement may be ordered only for a card the member owns, in a session where a confirmed lost/stolen report for that card has already succeeded (flag injected by middleware).',
+    cedarSource: `permit (principal, action == Action::"cards-mcp___order_replacement", resource)
+when {
+  principal.sessionAuthenticated == true &&
+  principal.ownedCardIds.contains(input.cardId) &&
+  input.followsConfirmedReport == true
+};`,
+  },
+  {
+    id: 'P-109',
+    effect: 'permit',
+    tools: [TOOLS.provisionApplePay],
+    conditions: [
+      { op: 'eq', attr: 'principal.sessionAuthenticated', value: true },
+      { op: 'containsFrom', attr: 'principal.ownedCardIds', from: 'input.cardId' },
+      { op: 'eq', attr: 'input.followsConfirmedReport', value: true },
+    ],
+    enabled: true,
+    validationMode: 'enforce',
+    canonical: false,
+    plainEnglish:
+      'A digital wallet card may be provisioned only for a card the member owns, immediately following a confirmed report in the same session (flag injected by middleware).',
+    cedarSource: `permit (principal, action == Action::"cards-mcp___provision_apple_pay", resource)
+when {
+  principal.sessionAuthenticated == true &&
+  principal.ownedCardIds.contains(input.cardId) &&
+  input.followsConfirmedReport == true
+};`,
+  },
 ];
 
 export const CANONICAL_POLICIES = POLICY_INVENTORY.filter((p) => p.canonical);
