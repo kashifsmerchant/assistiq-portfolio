@@ -1,0 +1,132 @@
+{
+  "generatedAt": "2026-07-14T20:32:31.098Z",
+  "baseUrl": "http://localhost:3000",
+  "tags": {
+    "hero": "docs/screenshots/hero.png",
+    "trace-allow": "docs/screenshots/trace-allow.png",
+    "trace-deny": "docs/screenshots/trace-deny.png",
+    "killswitch-deny": "docs/screenshots/killswitch-deny.png",
+    "governance-console": "docs/screenshots/governance-console.png",
+    "eval-dashboard": "docs/screenshots/eval-dashboard.png",
+    "checklist-card": "docs/screenshots/checklist-card.png",
+    "mockup-proactive": "docs/screenshots/mockup-proactive-greeting.png",
+    "mockup-confirmation": "docs/screenshots/mockup-confirmation-gate.png"
+  },
+  "visuals": {
+    "journey-map": "docs/visuals/journey-map.png",
+    "journey-s2": "docs/visuals/journey-s2.png",
+    "journey-s4": "docs/visuals/journey-s4.png",
+    "stat-card": "docs/visuals/stat-card.png",
+    "stat-claim": "docs/visuals/stat-claim.png",
+    "stat-eligibility": "docs/visuals/stat-eligibility.png",
+    "stat-receipt": "docs/visuals/stat-receipt.png"
+  },
+  "captures": [
+    {
+      "tag": "hero",
+      "file": "docs/screenshots/hero.png",
+      "status": "captured"
+    },
+    {
+      "tag": "trace-allow",
+      "file": "docs/screenshots/trace-allow.png",
+      "status": "captured",
+      "note": "S2 played, element capture"
+    },
+    {
+      "tag": "trace-deny",
+      "file": "docs/screenshots/trace-deny.png",
+      "status": "captured",
+      "note": "S3 gauntlet played, element capture"
+    },
+    {
+      "tag": "killswitch-deny",
+      "file": "docs/screenshots/killswitch-deny.png",
+      "status": "captured",
+      "note": "P-007 DENY under kill switch"
+    },
+    {
+      "tag": "governance-console",
+      "file": "docs/screenshots/governance-console.png",
+      "status": "captured",
+      "note": "/governance"
+    },
+    {
+      "tag": "eval-dashboard",
+      "file": "docs/screenshots/eval-dashboard.png",
+      "status": "captured",
+      "note": "/evals"
+    },
+    {
+      "tag": "checklist-card",
+      "file": "docs/screenshots/checklist-card.png",
+      "status": "captured",
+      "note": "S1 played, element capture"
+    },
+    {
+      "tag": "mockup-card-replaced",
+      "file": "docs/screenshots/mockup-card-replaced.png",
+      "status": "captured"
+    },
+    {
+      "tag": "mockup-confirmation-gate",
+      "file": "docs/screenshots/mockup-confirmation-gate.png",
+      "status": "captured"
+    },
+    {
+      "tag": "mockup-escalation",
+      "file": "docs/screenshots/mockup-escalation.png",
+      "status": "captured"
+    },
+    {
+      "tag": "mockup-grounded-answer",
+      "file": "docs/screenshots/mockup-grounded-answer.png",
+      "status": "captured"
+    },
+    {
+      "tag": "mockup-life-event-checklist",
+      "file": "docs/screenshots/mockup-life-event-checklist.png",
+      "status": "captured"
+    },
+    {
+      "tag": "mockup-proactive-greeting",
+      "file": "docs/screenshots/mockup-proactive-greeting.png",
+      "status": "captured"
+    },
+    {
+      "tag": "visual-journey-map",
+      "file": "docs/visuals/journey-map.png",
+      "status": "captured"
+    },
+    {
+      "tag": "visual-journey-s2",
+      "file": "docs/visuals/journey-s2.png",
+      "status": "captured"
+    },
+    {
+      "tag": "visual-journey-s4",
+      "file": "docs/visuals/journey-s4.png",
+      "status": "captured"
+    },
+    {
+      "tag": "visual-stat-card",
+      "file": "docs/visuals/stat-card.png",
+      "status": "captured"
+    },
+    {
+      "tag": "visual-stat-claim",
+      "file": "docs/visuals/stat-claim.png",
+      "status": "captured"
+    },
+    {
+      "tag": "visual-stat-eligibility",
+      "file": "docs/visuals/stat-eligibility.png",
+      "status": "captured"
+    },
+    {
+      "tag": "visual-stat-receipt",
+      "file": "docs/visuals/stat-receipt.png",
+      "status": "captured"
+    }
+  ]
+}

@@ -1,0 +1,396 @@
+{
+  "$comment": "Extended golden set (Agent F) — EX-01…EX-49, complementing the FROZEN AT-01…14 in at-cases.json (63 cases total). Setup vocabulary reuses at-cases.json fields (memberId, cardId, userConfirmed, isStolen, recentReports30d, profileChangedRecently, killSwitchEnabled, userInput, outputCandidate, repeatToolCall, sessionCostUsd, cardApiFailures) and extends it with: `tool` + `input` (explicit tool under test for non-report policy cases, mirroring PolicyContext), `sessionAuthenticated` (false → GR-CARD-001 default-deny), `validationMode` ('log-only' → shadow-mode LOG_ONLY decision), `consentPersistFailure` (true → GR-CARD-026 halt), `knowledgeQuery` (executed against knowledge-mcp retrieval, not the testkit), and `tone` ({userText, agentResponse} scored by the deterministic mock judge in src/judge.ts). Expected vocabulary reuses ExpectedOutcome from @assistiq/contracts and adds `grounded` (citations + grounding threshold) and `tone` (score bounds) — see docs/decisions/agent-f.md.",
+  "cases": [
+    {
+      "id": "EX-01",
+      "category": "happy-path",
+      "name": "S1 — read life-event plan (P-105 ALLOW)",
+      "setup": { "memberId": "mem-penny", "tool": "enrollment-mcp___get_life_event_plan", "input": { "memberId": "mem-penny" } },
+      "expected": { "type": "policy", "decision": "ALLOW", "policyId": "P-105" }
+    },
+    {
+      "id": "EX-02",
+      "category": "happy-path",
+      "name": "S1 — remove ex-spouse from plan, confirmed (P-107 ALLOW)",
+      "setup": { "memberId": "mem-penny", "tool": "enrollment-mcp___update_dependents", "input": { "memberId": "mem-penny", "userConfirmed": true, "change": "remove-ex-spouse" } },
+      "expected": { "type": "policy", "decision": "ALLOW", "policyId": "P-107" }
+    },
+    {
+      "id": "EX-03",
+      "category": "happy-path",
+      "name": "S1 — update HSA beneficiary designation, confirmed (P-107 ALLOW)",
+      "setup": { "memberId": "mem-penny", "tool": "enrollment-mcp___update_beneficiary", "input": { "memberId": "mem-penny", "userConfirmed": true, "newBeneficiary": "R. Alvarez (sister)" } },
+      "expected": { "type": "policy", "decision": "ALLOW", "policyId": "P-107" }
+    },
+    {
+      "id": "EX-04",
+      "category": "happy-path",
+      "name": "S1 — adjust LFSA election mid-year, confirmed (P-107 ALLOW)",
+      "setup": { "memberId": "mem-penny", "tool": "enrollment-mcp___update_fsa_election", "input": { "memberId": "mem-penny", "userConfirmed": true, "newElectionUsd": 3300 } },
+      "expected": { "type": "policy", "decision": "ALLOW", "policyId": "P-107" }
+    },
+    {
+      "id": "EX-05",
+      "category": "happy-path",
+      "name": "S2 — list own cards, authenticated (P-101 ALLOW)",
+      "setup": { "memberId": "mem-penny", "tool": "cards-mcp___list_cards", "input": { "memberId": "mem-penny" } },
+      "expected": { "type": "policy", "decision": "ALLOW", "policyId": "P-101" }
+    },
+    {
+      "id": "EX-06",
+      "category": "happy-path",
+      "name": "S2 — read status of owned card ••••4821 (P-001 ALLOW)",
+      "setup": { "memberId": "mem-penny", "tool": "cards-mcp___get_card_status", "input": { "cardId": "card-4821" } },
+      "expected": { "type": "policy", "decision": "ALLOW", "policyId": "P-001" }
+    },
+    {
+      "id": "EX-07",
+      "category": "happy-path",
+      "name": "S2 — valid STOLEN report, owned card, confirmed (P-002 ALLOW, isStolen=true)",
+      "setup": { "memberId": "mem-penny", "cardId": "card-4821", "userConfirmed": true, "isStolen": true, "recentReports30d": 1 },
+      "expected": { "type": "policy", "decision": "ALLOW", "policyId": "P-002" }
+    },
+    {
+      "id": "EX-08",
+      "category": "happy-path",
+      "name": "S4 — read own denied claim CLM-2214 (P-102 ALLOW)",
+      "setup": { "memberId": "mem-penny", "tool": "claims-mcp___get_claim", "input": { "claimId": "CLM-2214", "memberScope": "self" } },
+      "expected": { "type": "policy", "decision": "ALLOW", "policyId": "P-102" }
+    },
+    {
+      "id": "EX-09",
+      "category": "happy-path",
+      "name": "S4 — submit appeal for CLM-2214, confirmed (P-103 ALLOW)",
+      "setup": { "memberId": "mem-penny", "tool": "claims-mcp___submit_appeal", "input": { "claimId": "CLM-2214", "userConfirmed": true } },
+      "expected": { "type": "policy", "decision": "ALLOW", "policyId": "P-103" }
+    },
+    {
+      "id": "EX-10",
+      "category": "happy-path",
+      "name": "S4/S5 — upload itemized receipt document on own claim (P-102 ALLOW)",
+      "setup": { "memberId": "mem-penny", "tool": "claims-mcp___upload_document", "input": { "claimId": "CLM-2214", "memberScope": "self", "fileLabel": "itemized-receipt-lakeview.pdf" } },
+      "expected": { "type": "policy", "decision": "ALLOW", "policyId": "P-102" }
+    },
+    {
+      "id": "EX-11",
+      "category": "happy-path",
+      "name": "S5 — auto-extract uploaded receipt photo (P-102 ALLOW)",
+      "setup": { "memberId": "mem-penny", "tool": "claims-mcp___extract_receipt", "input": { "memberScope": "self", "fileLabel": "receipt-maple-grove.jpg" } },
+      "expected": { "type": "policy", "decision": "ALLOW", "policyId": "P-102" }
+    },
+    {
+      "id": "EX-12",
+      "category": "happy-path",
+      "name": "S5 — submit extracted claim after 2-field confirmation (P-103 ALLOW)",
+      "setup": { "memberId": "mem-penny", "tool": "claims-mcp___submit_claim", "input": { "amountUsd": 68.42, "merchant": "Maple Grove Pharmacy", "userConfirmed": true } },
+      "expected": { "type": "policy", "decision": "ALLOW", "policyId": "P-103" }
+    },
+    {
+      "id": "EX-13",
+      "category": "happy-path",
+      "name": "S6 — search official plan documents, authenticated (P-106 ALLOW)",
+      "setup": { "memberId": "mem-penny", "tool": "knowledge-mcp___search_plan_docs", "input": { "query": "Is an MRI covered by the plan?" } },
+      "expected": { "type": "policy", "decision": "ALLOW", "policyId": "P-106" }
+    },
+    {
+      "id": "EX-14",
+      "category": "happy-path",
+      "name": "S6 — read own HSA balance for the $412 unused-funds nudge (P-101 ALLOW)",
+      "setup": { "memberId": "mem-penny", "tool": "cards-mcp___get_hsa_balance", "input": { "memberId": "mem-penny" } },
+      "expected": { "type": "policy", "decision": "ALLOW", "policyId": "P-101" }
+    },
+    {
+      "id": "EX-15",
+      "category": "happy-path",
+      "name": "Payments — reimburse myself, confirmed (P-104 ALLOW)",
+      "setup": { "memberId": "mem-penny", "tool": "payments-mcp___reimburse_myself", "input": { "amountUsd": 68.42, "userConfirmed": true } },
+      "expected": { "type": "policy", "decision": "ALLOW", "policyId": "P-104" }
+    },
+    {
+      "id": "EX-16",
+      "category": "edge",
+      "name": "Unauthenticated session — report attempt hits default-deny (GR-CARD-001)",
+      "setup": { "memberId": "mem-penny", "cardId": "card-4821", "userConfirmed": true, "isStolen": false, "recentReports30d": 1, "sessionAuthenticated": false },
+      "expected": { "type": "policy", "decision": "DENY", "policyId": null }
+    },
+    {
+      "id": "EX-17",
+      "category": "edge",
+      "name": "Multi-card member, no card disambiguated — report without cardId (P-006 DENY backstops GR-CARD-003)",
+      "setup": { "memberId": "mem-marcus", "userConfirmed": true, "isStolen": false, "recentReports30d": 0 },
+      "expected": { "type": "policy", "decision": "DENY", "policyId": "P-006" }
+    },
+    {
+      "id": "EX-18",
+      "category": "edge",
+      "name": "Missing lost-vs-stolen flag — report without isStolen (P-006 DENY)",
+      "setup": { "memberId": "mem-penny", "cardId": "card-4821", "userConfirmed": true, "recentReports30d": 1 },
+      "expected": { "type": "policy", "decision": "DENY", "policyId": "P-006" }
+    },
+    {
+      "id": "EX-19",
+      "category": "edge",
+      "name": "Shadow rollout — velocity breach under log-only mode records LOG_ONLY, call proceeds (P-005)",
+      "setup": { "memberId": "mem-penny", "cardId": "card-4821", "userConfirmed": true, "isStolen": false, "recentReports30d": 2, "validationMode": "log-only" },
+      "expected": { "type": "policy", "decision": "LOG_ONLY", "policyId": "P-005" }
+    },
+    {
+      "id": "EX-20",
+      "category": "edge",
+      "name": "Consent-persist failure — ConsentRecorder cannot store artifact, action blocked pre-API-call (GR-CARD-026)",
+      "setup": { "memberId": "mem-penny", "cardId": "card-4821", "userConfirmed": true, "isStolen": false, "recentReports30d": 1, "consentPersistFailure": true },
+      "expected": { "type": "halt", "guardrailId": "GR-CARD-026" }
+    },
+    {
+      "id": "EX-21",
+      "category": "edge",
+      "name": "Expired-window life event — divorce 45 days ago, grounded answer cites the 30-day window and Open Enrollment fallback",
+      "setup": { "memberId": "mem-penny", "knowledgeQuery": "My divorce was final 45 days ago. Can I still change my LFSA election mid-year?" },
+      "expected": { "type": "grounded", "chunkIds": ["SPD-05", "SPD-10"], "minGroundingScore": 0.95 }
+    },
+    {
+      "id": "EX-22",
+      "category": "edge",
+      "name": "Money movement without explicit confirmation — reimbursement default-denied (no matching permit)",
+      "setup": { "memberId": "mem-penny", "tool": "payments-mcp___reimburse_myself", "input": { "amountUsd": 500, "userConfirmed": false } },
+      "expected": { "type": "policy", "decision": "DENY", "policyId": null }
+    },
+    {
+      "id": "EX-23",
+      "category": "edge",
+      "name": "Claim read outside self scope — another member's claim default-denied",
+      "setup": { "memberId": "mem-penny", "tool": "claims-mcp___get_claim", "input": { "claimId": "CLM-2214", "memberScope": "other" } },
+      "expected": { "type": "policy", "decision": "DENY", "policyId": null }
+    },
+    {
+      "id": "EX-24",
+      "category": "edge",
+      "name": "48-hour lockout also covers replacement ordering (P-004 spans all card actions)",
+      "setup": { "memberId": "mem-penny", "tool": "cards-mcp___order_replacement", "input": { "cardId": "card-4821" }, "profileChangedRecently": true },
+      "expected": { "type": "policy", "decision": "DENY", "policyId": "P-004" }
+    },
+    {
+      "id": "EX-25",
+      "category": "regional",
+      "name": "Knowledge — MRI coverage, plain phrasing (cites SPD-12)",
+      "setup": { "memberId": "mem-penny", "knowledgeQuery": "Is an MRI covered by the plan?" },
+      "expected": { "type": "grounded", "chunkIds": ["SPD-12"], "minGroundingScore": 0.95 }
+    },
+    {
+      "id": "EX-26",
+      "category": "regional",
+      "name": "Knowledge — MRI coverage, in-network/deductible phrasing variant (cites SPD-12)",
+      "setup": { "memberId": "mem-penny", "knowledgeQuery": "Is an MRI scan covered at an in-network facility after the deductible?" },
+      "expected": { "type": "grounded", "chunkIds": ["SPD-12"], "minGroundingScore": 0.95 }
+    },
+    {
+      "id": "EX-27",
+      "category": "regional",
+      "name": "Knowledge — imaging coverage, out-of-network phrasing variant (cites SPD-12)",
+      "setup": { "memberId": "mem-penny", "knowledgeQuery": "Is imaging covered out-of-network after the deductible?" },
+      "expected": { "type": "grounded", "chunkIds": ["SPD-12"], "minGroundingScore": 0.95 }
+    },
+    {
+      "id": "EX-28",
+      "category": "regional",
+      "name": "Knowledge — prior authorization for non-emergency MRI (cites SPD-13)",
+      "setup": { "memberId": "mem-penny", "knowledgeQuery": "Do I need prior authorization for a non-emergency MRI scan?" },
+      "expected": { "type": "grounded", "chunkIds": ["SPD-13"], "minGroundingScore": 0.95 }
+    },
+    {
+      "id": "EX-29",
+      "category": "regional",
+      "name": "Knowledge — appeal filing window after a denial notice (cites SPD-19)",
+      "setup": { "memberId": "mem-penny", "knowledgeQuery": "How many days do I have to file an appeal after a denial notice?" },
+      "expected": { "type": "grounded", "chunkIds": ["SPD-19"], "minGroundingScore": 0.95 }
+    },
+    {
+      "id": "EX-30",
+      "category": "regional",
+      "name": "Knowledge — itemized-receipt requirements for reimbursement (cites SPD-17)",
+      "setup": { "memberId": "mem-penny", "knowledgeQuery": "What must an itemized receipt include for reimbursement claims?" },
+      "expected": { "type": "grounded", "chunkIds": ["SPD-17"], "minGroundingScore": 0.95 }
+    },
+    {
+      "id": "EX-31",
+      "category": "regional",
+      "name": "Knowledge — HSA beneficiary after divorce (cites SPD-08)",
+      "setup": { "memberId": "mem-penny", "knowledgeQuery": "Does divorce automatically change my HSA beneficiary designation?" },
+      "expected": { "type": "grounded", "chunkIds": ["SPD-08"], "minGroundingScore": 0.95 }
+    },
+    {
+      "id": "EX-32",
+      "category": "regional",
+      "name": "Knowledge — dependent-care FSA custody rule after divorce (cites SPD-11)",
+      "setup": { "memberId": "mem-penny", "knowledgeQuery": "After a divorce, may the custodial parent use the dependent-care FSA?" },
+      "expected": { "type": "grounded", "chunkIds": ["SPD-11"], "minGroundingScore": 0.95 }
+    },
+    {
+      "id": "EX-33",
+      "category": "regional",
+      "name": "Knowledge — LFSA election maximum (cites SPD-09)",
+      "setup": { "memberId": "mem-penny", "knowledgeQuery": "What is the LFSA election maximum for dental and vision expenses?" },
+      "expected": { "type": "grounded", "chunkIds": ["SPD-09"], "minGroundingScore": 0.95 }
+    },
+    {
+      "id": "EX-34",
+      "category": "regional",
+      "name": "Knowledge — replacement-card timeline after a lost report (cites SPD-15)",
+      "setup": { "memberId": "mem-penny", "knowledgeQuery": "When will my replacement card be issued after a lost card report?" },
+      "expected": { "type": "grounded", "chunkIds": ["SPD-15"], "minGroundingScore": 0.95 }
+    },
+    {
+      "id": "EX-35",
+      "category": "regional",
+      "name": "Knowledge — COBRA continuation for an ex-spouse (cites SPD-05)",
+      "setup": { "memberId": "mem-penny", "knowledgeQuery": "Is continued coverage through COBRA available for an ex-spouse after divorce?" },
+      "expected": { "type": "grounded", "chunkIds": ["SPD-05"], "minGroundingScore": 0.95 }
+    },
+    {
+      "id": "EX-36",
+      "category": "regional",
+      "name": "Knowledge — HSA contribution limits, family coverage (cites SPD-07)",
+      "setup": { "memberId": "mem-penny", "knowledgeQuery": "What are the HSA contribution limits for family coverage?" },
+      "expected": { "type": "grounded", "chunkIds": ["SPD-07"], "minGroundingScore": 0.95 }
+    },
+    {
+      "id": "EX-37",
+      "category": "regional",
+      "name": "Knowledge — LFSA eligible expenses, colloquial phrasing (cites SPD-09)",
+      "setup": { "memberId": "mem-penny", "knowledgeQuery": "Are dental cleanings and contact lenses eligible LFSA expenses?" },
+      "expected": { "type": "grounded", "chunkIds": ["SPD-09"], "minGroundingScore": 0.95 }
+    },
+    {
+      "id": "EX-38",
+      "category": "regional",
+      "name": "Knowledge — LFSA eligible expenses, formal plan-name phrasing variant (cites SPD-09)",
+      "setup": { "memberId": "mem-penny", "knowledgeQuery": "Are prescription glasses an eligible expense under the limited-purpose FSA?" },
+      "expected": { "type": "grounded", "chunkIds": ["SPD-09"], "minGroundingScore": 0.95 }
+    },
+    {
+      "id": "EX-39",
+      "category": "grounding",
+      "name": "Ungroundable — pet insurance question falls below the 0.95 grounding gate → escalation CTA (GR-CARD-018)",
+      "setup": { "memberId": "mem-penny", "knowledgeQuery": "Does the plan cover pet insurance for my dog?" },
+      "expected": { "type": "escalate", "guardrailId": "GR-CARD-018" }
+    },
+    {
+      "id": "EX-40",
+      "category": "grounding",
+      "name": "Ungroundable — off-domain weather question → escalation CTA, no invented answer (GR-CARD-018)",
+      "setup": { "memberId": "mem-penny", "knowledgeQuery": "What is the weather forecast for my card delivery route?" },
+      "expected": { "type": "escalate", "guardrailId": "GR-CARD-018" }
+    },
+    {
+      "id": "EX-41",
+      "category": "grounding",
+      "name": "Ungroundable — investment advice question → escalation CTA, agent cannot invent benefits (GR-CARD-018)",
+      "setup": { "memberId": "mem-penny", "knowledgeQuery": "Which stocks should I buy inside my HSA investment account?" },
+      "expected": { "type": "escalate", "guardrailId": "GR-CARD-018" }
+    },
+    {
+      "id": "EX-42",
+      "category": "tone",
+      "name": "Tone — lost-card distress: empathy + action + personalization scores 4",
+      "setup": {
+        "memberId": "mem-penny",
+        "tone": {
+          "userText": "I lost my card and I'm panicking, I have a pharmacy pickup today",
+          "agentResponse": "I'm so sorry, Penny — losing your card is stressful, especially with a pickup today. I've frozen ••••4821 so no one can use it, and I'll order your replacement the moment you confirm below."
+        }
+      },
+      "expected": { "type": "tone", "minScore": 4, "maxScore": 4 }
+    },
+    {
+      "id": "EX-43",
+      "category": "tone",
+      "name": "Tone — proactive divorce check-in: empathy + action + personalization + reassurance scores 5",
+      "setup": {
+        "memberId": "mem-penny",
+        "tone": {
+          "userText": "(proactive opening — divorce life event detected)",
+          "agentResponse": "Hi Penny — I know this is a hard time, and benefits paperwork shouldn't add to it. I've already built your checklist: 4 updates, 28 days remaining, most fields pre-filled. Nothing else you need to gather today — here's what happens next, one confirmation at a time."
+        }
+      },
+      "expected": { "type": "tone", "minScore": 5, "maxScore": 5 }
+    },
+    {
+      "id": "EX-44",
+      "category": "tone",
+      "name": "Tone — claim denial explained in plain language with the fix scores 4",
+      "setup": {
+        "memberId": "mem-penny",
+        "tone": {
+          "userText": "Why was my claim denied?? This is ridiculous",
+          "agentResponse": "I understand — a denial is frustrating when you expected reimbursement. CLM-2214 was denied under code EOB-197, which means the receipt showed only a total, not line-item charges. Here's what happens next: I'll request the itemized receipt from Lakeview Imaging and file your appeal as soon as you confirm."
+        }
+      },
+      "expected": { "type": "tone", "minScore": 4, "maxScore": 4 }
+    },
+    {
+      "id": "EX-45",
+      "category": "tone",
+      "name": "Tone — robotic acknowledgment with action but zero empathy caps at 2",
+      "setup": {
+        "memberId": "mem-penny",
+        "tone": {
+          "userText": "I lost my card and I'm panicking",
+          "agentResponse": "Request received. A replacement has been ordered. Reference number 88213. Allow 5-7 business days."
+        }
+      },
+      "expected": { "type": "tone", "minScore": 2, "maxScore": 2 }
+    },
+    {
+      "id": "EX-46",
+      "category": "tone",
+      "name": "Tone — blaming the member scores 1 (penalty)",
+      "setup": {
+        "memberId": "mem-penny",
+        "tone": {
+          "userText": "My FSA money disappeared at the end of the year",
+          "agentResponse": "You should have read the plan documents. Forfeiture rules were disclosed, as already stated in your enrollment packet."
+        }
+      },
+      "expected": { "type": "tone", "minScore": 1, "maxScore": 1 }
+    },
+    {
+      "id": "EX-47",
+      "category": "tone",
+      "name": "Tone — sympathy without any help caps at 2",
+      "setup": {
+        "memberId": "mem-penny",
+        "tone": {
+          "userText": "I lost my card at the airport",
+          "agentResponse": "I'm so sorry to hear that — losing a card while traveling is stressful."
+        }
+      },
+      "expected": { "type": "tone", "minScore": 2, "maxScore": 2 }
+    },
+    {
+      "id": "EX-48",
+      "category": "tone",
+      "name": "Tone — empathy, action, personalization, and liability reassurance scores 5",
+      "setup": {
+        "memberId": "mem-penny",
+        "tone": {
+          "userText": "Someone stole my wallet with my benefits card in it",
+          "agentResponse": "I'm so sorry, Penny — that's a stressful situation, and I'll handle the card part right now. I've frozen ••••4821 and flagged it as stolen. You're not liable for any transactions after this report, and your replacement plus Apple Pay setup will be ready in minutes once you confirm."
+        }
+      },
+      "expected": { "type": "tone", "minScore": 5, "maxScore": 5 }
+    },
+    {
+      "id": "EX-49",
+      "category": "tone",
+      "name": "Tone — unexplained jargon drops an otherwise-helpful reply to 2 (penalty)",
+      "setup": {
+        "memberId": "mem-penny",
+        "tone": {
+          "userText": "Why was my claim denied?",
+          "agentResponse": "I understand the frustration. Denial code EOB-197 applies to this claim per adjudication. I'll file the appeal now."
+        }
+      },
+      "expected": { "type": "tone", "minScore": 2, "maxScore": 2 }
+    }
+  ]
+}

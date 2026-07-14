@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "eval": "tsx src/run.ts",
+    "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "build": "tsc -p tsconfig.json --noEmit"
   },
