@@ -14,3 +14,4 @@ export * from './guardrails';
 export * from './risk';
 export * from './engine';
 export * from './scenario';
+export * from './eval-report';
