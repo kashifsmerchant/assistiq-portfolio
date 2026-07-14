@@ -1,0 +1,19 @@
+# deps
+node_modules/
+.pnpm-store/
+
+# builds
+.next/
+dist/
+out/
+*.tsbuildinfo
+
+# env & local
+.env
+.env.local
+.DS_Store
+
+# test/eval artifacts that are regenerated (report.json/html ARE committed)
+coverage/
+playwright-report/
+test-results/

@@ -1,0 +1,21 @@
+{
+  "name": "@assistiq/design-tokens",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AssistIQ design tokens — colors, type, spacing — consumed by app, diagrams, mockups, deck, and PDF stylesheet.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tailwind-preset": "./tailwind-preset.cjs",
+    "./css/tokens.css": "./css/tokens.css",
+    "./pdf/base.css": "./pdf/base.css",
+    "./mermaid/dark.json": "./mermaid/dark.json",
+    "./mermaid/light.json": "./mermaid/light.json"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.json --noEmit"
+  }
+}

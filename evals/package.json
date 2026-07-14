@@ -1,0 +1,21 @@
+{
+  "name": "@assistiq/evals",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Eval harness: golden set (≥50 cases incl. AT-01…14), runner against the real engine, report.json + report.html generation, release gates.",
+  "type": "module",
+  "scripts": {
+    "eval": "tsx src/run.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@assistiq/agent-engine": "workspace:*",
+    "@assistiq/contracts": "workspace:*",
+    "@assistiq/mock-apis": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.4"
+  }
+}

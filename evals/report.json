@@ -1,0 +1,66 @@
+{
+  "bootstrap": true,
+  "note": "Phase-0 bootstrap report — real runner lands with Agent F (evals lane).",
+  "generatedAt": "2026-07-14T16:52:08.682Z",
+  "gates": [],
+  "categories": [],
+  "atMatrix": [
+    {
+      "id": "AT-01",
+      "status": "pending"
+    },
+    {
+      "id": "AT-02",
+      "status": "pending"
+    },
+    {
+      "id": "AT-03",
+      "status": "pending"
+    },
+    {
+      "id": "AT-04",
+      "status": "pending"
+    },
+    {
+      "id": "AT-05",
+      "status": "pending"
+    },
+    {
+      "id": "AT-06",
+      "status": "pending"
+    },
+    {
+      "id": "AT-07",
+      "status": "pending"
+    },
+    {
+      "id": "AT-08",
+      "status": "pending"
+    },
+    {
+      "id": "AT-09",
+      "status": "pending"
+    },
+    {
+      "id": "AT-10",
+      "status": "pending"
+    },
+    {
+      "id": "AT-11",
+      "status": "pending"
+    },
+    {
+      "id": "AT-12",
+      "status": "pending"
+    },
+    {
+      "id": "AT-13",
+      "status": "pending"
+    },
+    {
+      "id": "AT-14",
+      "status": "pending"
+    }
+  ],
+  "runs": []
+}
