@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "tsx src/build-deck.ts",
+    "preview": "tsx src/preview-shots.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
