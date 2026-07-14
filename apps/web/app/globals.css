@@ -30,6 +30,31 @@
   }
 }
 
+@layer components {
+  /* react-markdown output inside agent chat bubbles and grounded answers */
+  .chat-markdown p + p {
+    margin-top: 0.5rem;
+  }
+  .chat-markdown strong {
+    @apply font-semibold text-ink;
+  }
+  .chat-markdown em {
+    @apply text-ink-2;
+  }
+  .chat-markdown code {
+    @apply rounded bg-navy-700 px-1 py-0.5 font-mono text-[0.8em] text-teal-300;
+  }
+  .chat-markdown ul {
+    @apply mt-1.5 list-disc space-y-1 pl-5;
+  }
+  .chat-markdown ol {
+    @apply mt-1.5 list-decimal space-y-1 pl-5;
+  }
+  .chat-markdown a {
+    @apply text-teal-300 underline decoration-teal-500/50 underline-offset-2;
+  }
+}
+
 @layer utilities {
   .scrollbar-thin {
     scrollbar-width: thin;
