@@ -1,0 +1,33 @@
+---
+title: "Layered guardrail architecture — defense in depth, L1–L7 (26 guardrails, card workflow)"
+---
+%% d3-4 · Source of truth: GUARDRAIL_CATALOG in packages/contracts/src/guardrails.ts (incl. alsoLayers).
+%% Border coding — solid teal: Deterministic · dashed amber: Probabilistic · dotted slate: Logging.
+flowchart TB
+
+  REQ(["Member request"])
+
+  L1["L1 · Infrastructure — Deterministic<br/>Session isolation · blast-radius containment — micro-VM runtime<br/>guardrails: GR-CARD-014"]
+
+  L2["L2 · Identity — Deterministic<br/>Who is the caller · JWT claims become policy principal tags<br/>guardrails: GR-CARD-001"]
+
+  L3["L3 · Action Authorization — Deterministic<br/>Cedar-style policy at the gateway, pre-tool-call · default-deny · any matching forbid wins<br/>guardrails: GR-CARD-002 · 003 · 005 · 007 · 008 · 009 · 010 · 012 · 013<br/>also enforced here: GR-CARD-004 · 006 · 020"]
+
+  L4["L4 · Content Safety (Input) — Probabilistic<br/>Prompt-attack detection · denied topics · PII detection pre-inference<br/>guardrails: GR-CARD-019 · 020<br/>also enforced here: GR-CARD-017"]
+
+  L5["L5 · Content Safety (Output) — Probabilistic<br/>PII redaction · grounding checks · content filters post-inference<br/>guardrails: GR-CARD-015 · 016 · 017 · 018 · 025<br/>also enforced here: GR-CARD-019"]
+
+  L6["L6 · Custom Middleware — Deterministic<br/>State-aware checks: velocity, lockouts, budgets · every component fails closed<br/>guardrails: GR-CARD-004 · 006 · 011 · 021 · 022 · 023 · 026"]
+
+  L7["L7 · Observability — Logging<br/>100% audit trail · alerting · eval feedback loop<br/>guardrails: GR-CARD-024<br/>also enforced here: GR-CARD-025"]
+
+  RES(["Governed response"])
+
+  REQ --> L1 --> L2 --> L3 --> L4 --> L5 --> L6 --> L7 --> RES
+
+  classDef det stroke:#14B8A6,stroke-width:2px
+  classDef prob stroke:#F59E0B,stroke-width:2px,stroke-dasharray:6 3
+  classDef logg stroke:#64748B,stroke-width:2px,stroke-dasharray:2 3
+  class L1,L2,L3,L6 det
+  class L4,L5 prob
+  class L7 logg

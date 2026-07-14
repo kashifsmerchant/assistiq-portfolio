@@ -1,0 +1,59 @@
+---
+title: "S2/S3 · Lost card — ALLOW path (P-002) and velocity DENY path (P-005) through the gateway"
+---
+%% d3-5 · Policy IDs and semantics from docs/DOMAIN.md §3; tool names from @assistiq/contracts TOOLS.
+sequenceDiagram
+  autonumber
+  participant P as Penny — Member
+  participant UI as AssistIQ UI — A2UI
+  participant SO as Supervisor Orchestrator
+  participant GW as MCP Gateway — L3 policy + L6 middleware
+  participant CM as cards-mcp — Account (HSA/FSA) Agent
+  participant API as Account API — mock
+  participant AU as L7 Audit Trail
+
+  P->>UI: I lost my card
+  UI->>SO: user turn
+  note over SO: SENSE — intent report_lost_stolen · sentiment concerned<br/>PLAN — disambiguate → confirm → report → replace → Apple Pay
+  SO->>GW: cards-mcp___list_cards
+  note over GW: L3 — P-101 permit matches → ALLOW
+  GW->>CM: list_cards
+  CM->>API: fetch member cards
+  API-->>CM: ••••4821 ACTIVE · ••••9077 DEACTIVATED
+  CM-->>SO: two cards on file
+  GW-->>AU: AuditEvent — ALLOW
+  SO->>UI: A2UI card-management — which card? (GR-CARD-003 disambiguation)
+  P->>UI: the one ending ••••4821
+  SO->>UI: A2UI confirmation dialog (GR-CARD-008 explicit confirmation)
+  P->>UI: Confirm — lost, not stolen
+  note over SO,GW: GR-CARD-026 — ConsentRecorder persists consent artifact<br/>before any API call — block if persist fails
+  SO->>GW: cards-mcp___report_lost_stolen — cardId ••••4821 · userConfirmed true · isStolen false
+  note over GW: L6 middleware injects flags, fail closed —<br/>VelocityCounter recentReports30d · LockoutResolver profileChangedWithin48h
+  alt recentReports30d ≥ 2 — third report in 30 days (S3 seed)
+    note over GW: L3 — P-005 forbid matches → forbid wins → DENY (GR-CARD-006)
+    GW-->>AU: AuditEvent — DENY · GR-CARD-006
+    GW-->>SO: DENY — P-005 velocity limit
+    SO->>UI: A2UI guardrail notice — plain-English reason + policy ID
+    UI->>P: Too many recent reports. Please call 1-877-555-0110.
+  else no forbid matches — P-002 permit satisfied
+    note over GW: L3 — P-002 permit matches → ALLOW<br/>owned card · userConfirmed true · isStolen present
+    GW->>CM: report_lost_stolen
+    CM->>API: freeze card · mark LOST
+    API-->>CM: report accepted
+    GW-->>AU: AuditEvent — ALLOW · P-002
+    opt Replacement + digital wallet
+      SO->>GW: cards-mcp___order_replacement
+      GW->>CM: order_replacement
+      CM->>API: order replacement card
+      API-->>CM: REPLACEMENT_ORDERED
+      GW-->>AU: AuditEvent — ALLOW
+      SO->>GW: cards-mcp___provision_apple_pay
+      GW->>CM: provision_apple_pay
+      CM->>API: push to digital wallet
+      API-->>CM: provisioned
+      GW-->>AU: AuditEvent — ALLOW
+    end
+    SO->>UI: A2UI — replacement ordered · Apple Pay active in minutes
+    UI->>P: Done. Days → 5 min.
+    note over SO: REFLECT — memory write: prefers digital wallet
+  end

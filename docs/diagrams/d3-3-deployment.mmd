@@ -1,0 +1,46 @@
+---
+title: "AssistIQ deployment — clients → AssistIQ service → MCP Gateway + Auth → MCP servers → mocked domain APIs"
+---
+%% d3-3 · Deployment view. MCP server names + tool convention from docs/DOMAIN.md §2.
+flowchart LR
+
+  subgraph CL["Clients"]
+    MOB["Mobile app"]
+    WEB["Web portal"]
+    VOI["Voice"]
+  end
+
+  subgraph SVC["AssistIQ service"]
+    AR["Agent runtime<br/>Supervisor Orchestrator ·<br/>SENSE → PLAN → ACT → REFLECT"]
+    MS["Memory sidecar<br/>Session & Memory ·<br/>Agentic Memory"]
+  end
+
+  subgraph GWY["MCP Gateway + Auth"]
+    AUTH["Identity — L2<br/>OAuth/JWT →<br/>principal claims"]
+    GATE["Gateway policy check — L3<br/>Cedar-style · default-deny ·<br/>forbid-wins · pre-tool-call"]
+    AUTH --> GATE
+  end
+
+  subgraph MCPS["MCP servers"]
+    CARDS["cards-mcp<br/>Account (HSA/FSA) Agent"]
+    CLAIMS["claims-mcp<br/>Claims Agent"]
+    PAY["payments-mcp<br/>Payments Agent"]
+  end
+
+  subgraph APIS["Mocked domain APIs"]
+    ACAPI["Account API — mock"]
+    CLAPI["Claims API — mock"]
+    PAAPI["Payments API — mock"]
+  end
+
+  CL --> SVC
+  SVC -->|"tool calls · target___tool<br/>e.g. cards-mcp___report_lost_stolen"| GWY
+  GATE --> CARDS
+  GATE --> CLAIMS
+  GATE --> PAY
+  CARDS --> ACAPI
+  CLAIMS --> CLAPI
+  PAY --> PAAPI
+
+  classDef gov stroke:#14B8A6,stroke-width:2px
+  class AUTH,GATE gov

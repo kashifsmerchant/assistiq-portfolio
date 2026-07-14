@@ -1,0 +1,46 @@
+---
+title: "S1 · Life event (divorce) — proactive plan, A2UI checklist, P-107 confirmations, REFLECT memory write"
+---
+%% d3-6 · Tool names from @assistiq/contracts TOOLS; P-105/P-107 from the policy inventory.
+sequenceDiagram
+  autonumber
+  participant EV as Life-event signal
+  participant SO as Supervisor Orchestrator
+  participant GW as MCP Gateway — L3 policy
+  participant EN as enrollment-mcp
+  participant UI as AssistIQ UI — A2UI
+  participant P as Penny — Member
+  participant AM as Agentic Memory
+  participant AU as L7 Audit Trail
+
+  EV->>SO: divorce qualifying event detected — 30-day window opens
+  note over SO: SENSE — life event, no member prompt needed<br/>PLAN — build the 30-day plan, pre-fill what is known
+  SO->>GW: enrollment-mcp___get_life_event_plan
+  note over GW: L3 — P-105 permit matches → ALLOW
+  GW->>EN: get_life_event_plan
+  EN-->>SO: plan — remove ex-spouse · adjust LFSA election ·<br/>update HSA beneficiary · dependent-care FSA changes
+  GW-->>AU: AuditEvent — ALLOW · P-105
+  SO->>UI: A2UI life-event checklist + 30-day countdown — proactive push
+  UI->>P: Here is your plan — 30 days remaining. Everything known is pre-filled.
+  P->>UI: confirm dependent update — one confirmation, pre-filled form
+  SO->>GW: enrollment-mcp___update_dependents — userConfirmed true
+  note over GW: L3 — P-107 permit matches → ALLOW<br/>authenticated AND explicitly confirmed, per change
+  GW->>EN: update_dependents
+  EN-->>SO: dependent removed from plan
+  GW-->>AU: AuditEvent — ALLOW · P-107
+  P->>UI: confirm LFSA election change
+  SO->>GW: enrollment-mcp___update_fsa_election — userConfirmed true
+  note over GW: L3 — P-107 permit matches → ALLOW
+  GW->>EN: update_fsa_election
+  EN-->>SO: mid-year LFSA election adjusted
+  GW-->>AU: AuditEvent — ALLOW · P-107
+  P->>UI: confirm HSA beneficiary update
+  SO->>GW: enrollment-mcp___update_beneficiary — userConfirmed true
+  note over GW: L3 — P-107 permit matches → ALLOW
+  GW->>EN: update_beneficiary
+  EN-->>SO: HSA beneficiary designation updated
+  GW-->>AU: AuditEvent — ALLOW · P-107
+  SO->>UI: A2UI — checklist complete. Done. Here is what to do next.
+  UI->>P: All four items done, weeks before the deadline.
+  note over SO: REFLECT — learn and write memory
+  SO->>AM: memory write — life-event plan completed · preferences captured
