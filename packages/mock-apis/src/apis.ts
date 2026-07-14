@@ -76,6 +76,11 @@ export class MockApis {
     return this.call(() => this.getCardSync(cardId));
   }
 
+  /** Synchronous, non-throwing lookup used by L6 enrichment (CardStatusEnricher). */
+  getCardStatusSyncSafe(cardId: string): FixtureCard | null {
+    return this.cards[cardId] ?? null;
+  }
+
   reportLostStolen(cardId: string, isStolen: boolean): Promise<{ cardId: string; newStatus: CardStatus }> {
     return this.cardCall(() => {
       const card = this.getCardSync(cardId);
@@ -153,6 +158,13 @@ export class MockApis {
   // ---- Payments API (payments-mcp) ----
   reimburseMyself(amountUsd: number): Promise<{ transferId: string; etaBusinessDays: number }> {
     return this.call(() => ({ transferId: `TRF-${Math.round(amountUsd * 100)}`, etaBusinessDays: 2 }));
+  }
+
+  payForItems(amountUsd: number, payee: string): Promise<{ paymentId: string; status: 'SCHEDULED' }> {
+    return this.call(() => ({
+      paymentId: `PAY-${Math.round(amountUsd * 100)}-${payee.length}`,
+      status: 'SCHEDULED',
+    }));
   }
 
   // ---- Knowledge API (knowledge-mcp) ----

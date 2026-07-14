@@ -2,7 +2,7 @@ import type { AuditBus, AuditEvent } from '@assistiq/contracts';
 
 /**
  * In-memory audit bus. The web app subscribes for live governance views;
- * the console exports JSONL from it. This implementation is final (not a stub).
+ * the console exports JSONL from it.
  */
 export class InMemoryAuditBus implements AuditBus {
   private events: AuditEvent[] = [];
