@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { clsx } from 'clsx';
 import { LayoutGrid, PanelRightClose, PanelRightOpen, RotateCcw } from 'lucide-react';
-import { scenarioById, type ScenarioId } from '@assistiq/contracts';
+import { scenarioById, type ScenarioId } from '@virtual-assistant/contracts';
 import { ChatPanel } from '../../../components/demo/chat-panel';
 import { ScenarioPicker } from '../../../components/demo/scenario-picker';
 import { TogglesPanel } from '../../../components/demo/toggles-panel';
@@ -54,7 +54,7 @@ export default function DemoPage() {
       ) : (
         <>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-aiq-sm border border-teal-500/50 bg-teal-500/10 px-1.5 py-0.5 font-mono text-[11px] font-bold text-teal-300">
+            <span className="rounded-va-sm border border-teal-500/50 bg-teal-500/10 px-1.5 py-0.5 font-mono text-[11px] font-bold text-teal-300">
               {scenarioId}
             </span>
             <h1 className="min-w-0 truncate font-heading text-base font-bold text-ink">
@@ -64,7 +64,7 @@ export default function DemoPage() {
               <button
                 type="button"
                 onClick={reset}
-                className="inline-flex items-center gap-1.5 rounded-aiq-sm border border-navy-500 bg-navy-800 px-2.5 py-1.5 text-xs text-ink-2 transition-colors hover:bg-navy-700"
+                className="inline-flex items-center gap-1.5 rounded-va-sm border border-navy-500 bg-navy-800 px-2.5 py-1.5 text-xs text-ink-2 transition-colors hover:bg-navy-700"
               >
                 <LayoutGrid className="h-3.5 w-3.5" />
                 Scenarios
@@ -72,7 +72,7 @@ export default function DemoPage() {
               <button
                 type="button"
                 onClick={() => void startScenario(scenarioId)}
-                className="inline-flex items-center gap-1.5 rounded-aiq-sm border border-navy-500 bg-navy-800 px-2.5 py-1.5 text-xs text-ink-2 transition-colors hover:bg-navy-700"
+                className="inline-flex items-center gap-1.5 rounded-va-sm border border-navy-500 bg-navy-800 px-2.5 py-1.5 text-xs text-ink-2 transition-colors hover:bg-navy-700"
                 title="Restart this scenario"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
@@ -82,7 +82,7 @@ export default function DemoPage() {
                 type="button"
                 onClick={() => setTraceOpen((v) => !v)}
                 className={clsx(
-                  'inline-flex items-center gap-1.5 rounded-aiq-sm border px-2.5 py-1.5 text-xs transition-colors',
+                  'inline-flex items-center gap-1.5 rounded-va-sm border px-2.5 py-1.5 text-xs transition-colors',
                   traceOpen
                     ? 'border-teal-500/50 bg-teal-500/10 text-teal-300 hover:bg-teal-500/20'
                     : 'border-navy-500 bg-navy-800 text-ink-2 hover:bg-navy-700',

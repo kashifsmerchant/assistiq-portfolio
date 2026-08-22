@@ -11,7 +11,7 @@ out/
 # exception: the deck .pptx is a first-class deliverable
 !deck/dist/
 deck/dist/*
-!deck/dist/AssistIQ-Portfolio-Review.pptx
+!deck/dist/Virtual-Assistant-Portfolio-Review.pptx
 
 # env & local
 .env

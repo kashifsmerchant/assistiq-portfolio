@@ -1,4 +1,4 @@
-import { DISCLAIMER, SUPPORT_LINE } from '@assistiq/contracts';
+import { DISCLAIMER, SUPPORT_LINE } from '@virtual-assistant/contracts';
 import { SiteNav } from '../../components/site-nav';
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {

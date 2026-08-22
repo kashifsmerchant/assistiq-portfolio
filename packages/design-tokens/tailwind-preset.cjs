@@ -1,4 +1,4 @@
-/** AssistIQ Tailwind preset — mirrors src/tokens.ts. Consume via `presets: [require('@assistiq/design-tokens/tailwind-preset')]`. */
+/** Virtual Assistant Tailwind preset — mirrors src/tokens.ts. Consume via `presets: [require('@virtual-assistant/design-tokens/tailwind-preset')]`. */
 module.exports = {
   darkMode: ['class'],
   theme: {
@@ -49,9 +49,9 @@ module.exports = {
         mono: ['JetBrains Mono', 'ui-monospace', 'SF Mono', 'monospace'],
       },
       borderRadius: {
-        'aiq-sm': '6px',
-        'aiq-md': '10px',
-        'aiq-lg': '16px',
+        'va-sm': '6px',
+        'va-md': '10px',
+        'va-lg': '16px',
       },
       boxShadow: {
         card: '0 1px 2px rgba(3, 8, 18, 0.5), 0 8px 24px rgba(3, 8, 18, 0.35)',

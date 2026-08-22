@@ -1,5 +1,5 @@
 ---
-title: "AssistIQ deployment — clients → AssistIQ service → MCP Gateway + Auth → MCP servers → mocked domain APIs"
+title: "Virtual Assistant deployment — clients → Virtual Assistant service → MCP Gateway + Auth → MCP servers → mocked domain APIs"
 ---
 %% d3-3 · Deployment view. MCP server names + tool convention from docs/DOMAIN.md §2.
 flowchart LR
@@ -10,7 +10,7 @@ flowchart LR
     VOI["Voice"]
   end
 
-  subgraph SVC["AssistIQ service"]
+  subgraph SVC["Virtual Assistant service"]
     AR["Agent runtime<br/>Supervisor Orchestrator ·<br/>SENSE → PLAN → ACT → REFLECT"]
     MS["Memory sidecar<br/>Session & Memory ·<br/>Agentic Memory"]
   end

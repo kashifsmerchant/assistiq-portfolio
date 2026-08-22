@@ -3,7 +3,7 @@ import { expectedToString } from './types';
 
 /**
  * Thin adapter over the engine testkit. Agent A exports `runAtCase(setup)`
- * from @assistiq/agent-engine, built against the setup shapes in
+ * from @virtual-assistant/agent-engine, built against the setup shapes in
  * evals/golden/at-cases.json. This adapter:
  *   1. resolves the export (root export first, then a ./testkit subpath),
  *   2. normalizes whatever outcome shape it returns to a comparable form,
@@ -12,7 +12,7 @@ import { expectedToString } from './types';
  */
 
 export const TESTKIT_MISSING_MESSAGE =
-  'engine testkit (runAtCase) is not exported from @assistiq/agent-engine yet — ' +
+  'engine testkit (runAtCase) is not exported from @virtual-assistant/agent-engine yet — ' +
   'policy/guardrail cases fail closed until the Align phase wires it in';
 
 export type RunAtCase = (setup: CaseSetup) => Promise<unknown> | unknown;
@@ -29,7 +29,7 @@ export interface NormalizedOutcome {
 /** Resolve runAtCase from the engine package; null when not exported yet. */
 export async function loadTestkit(): Promise<RunAtCase | null> {
   try {
-    const mod = (await import('@assistiq/agent-engine')) as Record<string, unknown>;
+    const mod = (await import('@virtual-assistant/agent-engine')) as Record<string, unknown>;
     if (typeof mod.runAtCase === 'function') return mod.runAtCase as RunAtCase;
     const testkit = mod.testkit as Record<string, unknown> | undefined;
     if (testkit && typeof testkit.runAtCase === 'function') return testkit.runAtCase as RunAtCase;
@@ -38,7 +38,7 @@ export async function loadTestkit(): Promise<RunAtCase | null> {
   }
   try {
     // Non-literal specifier: the subpath may not exist until Agent A exports it.
-    const subpath = '@assistiq/agent-engine/testkit';
+    const subpath = '@virtual-assistant/agent-engine/testkit';
     const sub = (await import(subpath)) as Record<string, unknown>;
     if (typeof sub.runAtCase === 'function') return sub.runAtCase as RunAtCase;
   } catch {

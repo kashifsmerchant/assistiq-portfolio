@@ -5,7 +5,7 @@ import {
   SUPPORT_LINE,
   type A2UIComponent,
   type GuardrailEvent,
-} from '@assistiq/contracts';
+} from '@virtual-assistant/contracts';
 
 /**
  * L4 (input) + L5 (output) content safety. Probabilistic in production;

@@ -12,8 +12,8 @@ import {
   Play,
   XCircle,
 } from 'lucide-react';
-import type { AtMatrixRow, EvalReport, MlflowStyleRun } from '@assistiq/contracts';
-import { RELEASE_GATES } from '@assistiq/contracts';
+import type { AtMatrixRow, EvalReport, MlflowStyleRun } from '@virtual-assistant/contracts';
+import { RELEASE_GATES } from '@virtual-assistant/contracts';
 import { fmtParam } from '../../../lib/format';
 
 /** Canonical gate copy used while a report is still bootstrap (no run yet). */
@@ -74,7 +74,7 @@ function AtRow({ row }: { row: AtMatrixRow }) {
                 <p className="font-mono text-[9px] uppercase tracking-[0.25em] text-ink-3">
                   expected
                 </p>
-                <pre className="scrollbar-thin mt-1 overflow-x-auto rounded-aiq-sm border border-navy-600 bg-navy-950 px-2.5 py-2 font-mono text-[11px] text-teal-300/90">
+                <pre className="scrollbar-thin mt-1 overflow-x-auto rounded-va-sm border border-navy-600 bg-navy-950 px-2.5 py-2 font-mono text-[11px] text-teal-300/90">
                   {row.expected}
                 </pre>
               </div>
@@ -84,7 +84,7 @@ function AtRow({ row }: { row: AtMatrixRow }) {
                 </p>
                 <pre
                   className={clsx(
-                    'scrollbar-thin mt-1 overflow-x-auto rounded-aiq-sm border px-2.5 py-2 font-mono text-[11px]',
+                    'scrollbar-thin mt-1 overflow-x-auto rounded-va-sm border px-2.5 py-2 font-mono text-[11px]',
                     pending
                       ? 'border-navy-600 bg-navy-950 text-ink-3'
                       : row.pass
@@ -102,7 +102,7 @@ function AtRow({ row }: { row: AtMatrixRow }) {
                   <p className="font-mono text-[9px] uppercase tracking-[0.25em] text-ink-3">
                     input
                   </p>
-                  <table className="mt-1 w-full rounded-aiq-sm border border-navy-600">
+                  <table className="mt-1 w-full rounded-va-sm border border-navy-600">
                     <tbody>
                       {Object.entries(row.detail.input).map(([k, v]) => (
                         <tr key={k} className="border-b border-navy-700/60 last:border-0">
@@ -139,7 +139,7 @@ function RunsTable({ runs }: { runs: MlflowStyleRun[] }) {
   const first = runs[0];
   if (!first) {
     return (
-      <p className="mt-3 rounded-aiq-md border border-navy-600 bg-navy-800 px-4 py-6 text-center text-sm text-ink-3">
+      <p className="mt-3 rounded-va-md border border-navy-600 bg-navy-800 px-4 py-6 text-center text-sm text-ink-3">
         Run comparison populates after the first eval run.
       </p>
     );
@@ -147,7 +147,7 @@ function RunsTable({ runs }: { runs: MlflowStyleRun[] }) {
   const paramKeys = Object.keys(first.params);
   const metricKeys = Object.keys(first.metrics);
   return (
-    <div className="scrollbar-thin mt-3 overflow-x-auto rounded-aiq-md border border-navy-600">
+    <div className="scrollbar-thin mt-3 overflow-x-auto rounded-va-md border border-navy-600">
       <table className="w-full min-w-[800px] font-mono text-[11px]">
         <thead>
           <tr className="border-b border-navy-600 bg-navy-850 text-left text-[10px] uppercase tracking-wider text-ink-3">
@@ -178,7 +178,7 @@ function RunsTable({ runs }: { runs: MlflowStyleRun[] }) {
                   {r.champion ? <Crown className="h-3.5 w-3.5 text-teal-400" /> : null}
                   {r.runId}
                   {r.champion ? (
-                    <span className="rounded-aiq-sm border border-teal-500/50 bg-teal-500/10 px-1 py-px text-[9px] font-bold uppercase text-teal-300">
+                    <span className="rounded-va-sm border border-teal-500/50 bg-teal-500/10 px-1 py-px text-[9px] font-bold uppercase text-teal-300">
                       champion
                     </span>
                   ) : null}
@@ -274,8 +274,8 @@ export default function EvalsPage() {
             type="button"
             onClick={() => void runEvals()}
             disabled={running}
-            className="inline-flex items-center gap-2 rounded-aiq-md bg-teal-600 px-4 py-2 font-heading text-sm font-bold text-navy-950 transition-colors hover:bg-teal-500 disabled:opacity-50"
-            title="Dev only: re-runs pnpm --filter @assistiq/evals eval and refreshes this report"
+            className="inline-flex items-center gap-2 rounded-va-md bg-teal-600 px-4 py-2 font-heading text-sm font-bold text-navy-950 transition-colors hover:bg-teal-500 disabled:opacity-50"
+            title="Dev only: re-runs pnpm --filter @virtual-assistant/evals eval and refreshes this report"
           >
             {running ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
             {running ? 'Running…' : 'Run evals'}
@@ -284,20 +284,20 @@ export default function EvalsPage() {
       </header>
 
       {runMessage ? (
-        <p className="mt-3 rounded-aiq-md border border-navy-500 bg-navy-850 px-3 py-2 font-mono text-xs text-ink-2">
+        <p className="mt-3 rounded-va-md border border-navy-500 bg-navy-850 px-3 py-2 font-mono text-xs text-ink-2">
           {runMessage}
         </p>
       ) : null}
 
       {loadError ? (
-        <p className="mt-6 rounded-aiq-md border border-danger-500/50 bg-danger-500/10 px-4 py-3 text-sm text-danger-400">
+        <p className="mt-6 rounded-va-md border border-danger-500/50 bg-danger-500/10 px-4 py-3 text-sm text-danger-400">
           Could not load /eval-report.json ({loadError}). Run <span className="font-mono">pnpm eval</span>{' '}
           to generate it.
         </p>
       ) : null}
 
       {bootstrap ? (
-        <div className="mt-6 flex items-start gap-3 rounded-aiq-lg border border-amber-500/50 bg-amber-500/5 px-4 py-3.5">
+        <div className="mt-6 flex items-start gap-3 rounded-va-lg border border-amber-500/50 bg-amber-500/5 px-4 py-3.5">
           <Hourglass className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
           <div>
             <p className="text-sm font-semibold text-amber-300">Eval run pending</p>
@@ -320,7 +320,7 @@ export default function EvalsPage() {
               <div
                 key={g.id}
                 className={clsx(
-                  'rounded-aiq-lg border px-4 py-3.5 shadow-card',
+                  'rounded-va-lg border px-4 py-3.5 shadow-card',
                   pending
                     ? 'border-navy-600 bg-navy-800'
                     : g.pass
@@ -365,7 +365,7 @@ export default function EvalsPage() {
               : 'Loading report…'}{' '}
             Click a row for expected vs actual, input, and decision.
           </p>
-          <div className="mt-3 overflow-hidden rounded-aiq-md border border-navy-600">
+          <div className="mt-3 overflow-hidden rounded-va-md border border-navy-600">
             <table className="w-full">
               <thead>
                 <tr className="border-b border-navy-600 bg-navy-850 text-left font-mono text-[10px] uppercase tracking-wider text-ink-3">
@@ -390,7 +390,7 @@ export default function EvalsPage() {
             Faithfulness &amp; relevancy · safety · hallucination · policy correctness ·
             tone/empathy rubric.
           </p>
-          <div className="mt-3 space-y-4 rounded-aiq-lg border border-navy-600 bg-navy-800 px-4 py-4 shadow-card">
+          <div className="mt-3 space-y-4 rounded-va-lg border border-navy-600 bg-navy-800 px-4 py-4 shadow-card">
             {(report?.categories.length ?? 0) === 0 ? (
               <p className="py-6 text-center text-sm text-ink-3">
                 Category scores populate after the first eval run.

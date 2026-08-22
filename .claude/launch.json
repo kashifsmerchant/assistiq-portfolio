@@ -2,9 +2,9 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "assistiq-web",
+      "name": "virtual-assistant-web",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--filter", "@assistiq/web", "dev"],
+      "runtimeArgs": ["--filter", "@virtual-assistant/web", "dev"],
       "port": 3000
     }
   ]

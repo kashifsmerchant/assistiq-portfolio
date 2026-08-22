@@ -15,7 +15,7 @@ import {
   type ToolCallTrace,
   type TraceTurn,
   type UserTurnInput,
-} from '@assistiq/contracts';
+} from '@virtual-assistant/contracts';
 import { globalAuditBus } from '../audit-bus';
 import { SCENARIO_SCRIPTS, type ScriptedStep } from '../scripts';
 import { ScriptedProvider } from '../providers/scripted';

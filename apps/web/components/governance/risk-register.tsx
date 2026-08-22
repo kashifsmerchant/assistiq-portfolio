@@ -4,7 +4,7 @@ import {
   RISK_REGISTER,
   TIER_CONTROLS,
   type RiskTier,
-} from '@assistiq/contracts';
+} from '@virtual-assistant/contracts';
 import { TierBadge } from '../ui/badges';
 
 const TIER_ORDER: RiskTier[] = ['ART-1', 'ART-2', 'ART-3'];
@@ -13,7 +13,7 @@ const TIER_ORDER: RiskTier[] = ['ART-1', 'ART-2', 'ART-3'];
 export function RiskRegister() {
   return (
     <section className="space-y-6">
-      <div className="rounded-aiq-lg border border-amber-500/40 bg-amber-500/5 px-4 py-3">
+      <div className="rounded-va-lg border border-amber-500/40 bg-amber-500/5 px-4 py-3">
         <p className="text-sm leading-relaxed text-ink">
           <span className="font-semibold text-amber-300">Tier drives controls.</span> The Card
           Agent&rsquo;s ART-1 rating is why it gets the full 26-guardrail stack, 7-layer
@@ -23,7 +23,7 @@ export function RiskRegister() {
         </p>
       </div>
 
-      <div className="scrollbar-thin overflow-x-auto rounded-aiq-md border border-navy-600">
+      <div className="scrollbar-thin overflow-x-auto rounded-va-md border border-navy-600">
         <table className="w-full min-w-[880px] text-sm">
           <thead>
             <tr className="border-b border-navy-600 bg-navy-850 text-left font-mono text-[10px] uppercase tracking-wider text-ink-3">
@@ -66,14 +66,14 @@ export function RiskRegister() {
 
       <div className="grid gap-3 lg:grid-cols-3">
         {TIER_ORDER.map((tier) => (
-          <div key={tier} className="rounded-aiq-lg border border-navy-600 bg-navy-800 px-4 py-3.5 shadow-card">
+          <div key={tier} className="rounded-va-lg border border-navy-600 bg-navy-800 px-4 py-3.5 shadow-card">
             <TierBadge tier={tier} />
             <p className="mt-2 text-sm leading-relaxed text-ink-2">{TIER_CONTROLS[tier]}</p>
           </div>
         ))}
       </div>
 
-      <div className="rounded-aiq-md border border-navy-600 bg-navy-850 px-4 py-3">
+      <div className="rounded-va-md border border-navy-600 bg-navy-850 px-4 py-3">
         <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-ink-3">
           Re-assessment triggers
         </p>

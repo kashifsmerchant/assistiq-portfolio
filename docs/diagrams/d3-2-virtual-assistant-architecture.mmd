@@ -1,0 +1,67 @@
+---
+title: "Virtual Assistant on Agentic Platform — four-layer architecture inside the Agentic Platform services frame"
+---
+%% d3-2 · THE MONEY SLIDE. Layer + component names verbatim from docs/DOMAIN.md §2.
+%% Per-agent → API wiring detail also appears in d3-3 (deployment).
+flowchart LR
+
+  subgraph AGENTIC PLATFORM["Agentic Platform frame — AgentCore-style runtime & gateway · identity · policy-as-code · content safety · observability · evals + governance"]
+
+    subgraph UIL["1 · User Interface layer — chat & voice modalities"]
+      MOB["Mobile app"]
+      WEB["Web portal"]
+      VOI["Voice"]
+      A2UIR["A2UI renderer — typed UI components:<br/>cards · checklists · confirmation dialogs"]
+    end
+
+    subgraph ORCH["2 · Orchestration layer — cognitive loop: SENSE → PLAN → ACT → REFLECT"]
+      BIM["Base Interpretation Model<br/>intent + sentiment understanding"]
+      SUP["Supervisor Orchestrator<br/>dynamic routing · Dual Routing System"]
+      AAH["A2UI Action Handler"]
+      MTR["MCP Tools Registry"]
+      SM["Session & Memory"]
+    end
+
+    GWBAND["Agentic Platform services — every tool call passes through the gateway<br/>MCP Gateway · Identity: OAuth/JWT → principal claims ·<br/>Policy-as-code engine: Cedar-style · default-deny · forbid-wins ·<br/>Content-safety guardrails: input L4 · output L5 ·<br/>Observability: logs · traces · metrics · Eval pipeline + Model Governance review"]
+
+    subgraph SUB["3 · Sub-agents & memory layer — each agent exposed via its own MCP server"]
+      CA["Claims Agent<br/>claims-mcp"]
+      AA["Account (HSA/FSA) Agent<br/>cards-mcp"]
+      PA["Payments Agent<br/>payments-mcp"]
+      KA["Knowledge Agent<br/>knowledge-mcp"]
+      VDB[("Vector DB<br/>knowledge base")]
+      AM["Agentic Memory<br/>preferences · episodic · semantic"]
+    end
+
+    subgraph APIS["4 · H&B APIs layer — mocked behind MCP-server-shaped adapters"]
+      CLAPI["Claims API"]
+      ACAPI["Account API"]
+      PAAPI["Payments API"]
+    end
+
+  end
+
+  MOB --> BIM
+  WEB --> BIM
+  VOI --> BIM
+  A2UIR <-->|"user turns ·<br/>A2UI components"| BIM
+  BIM --> SUP
+  SUP --- AAH
+  SUP --- MTR
+  SUP --- SM
+  SUP -->|"ACT — tool calls · target___tool"| GWBAND
+  MTR -.->|"registered gateway targets"| GWBAND
+  GWBAND -->|"authorized calls only"| CA
+  GWBAND --> AA
+  GWBAND --> PA
+  GWBAND --> KA
+  GWBAND ~~~ VDB
+  GWBAND ~~~ AM
+  KA -.-|"RAG — grounded answers<br/>with citations"| VDB
+  SM <-.->|"REFLECT memory writes"| AM
+  CA --> CLAPI
+  AA --> ACAPI
+  PA --> PAAPI
+
+  classDef gov stroke:#14B8A6,stroke-width:2px
+  class GWBAND gov

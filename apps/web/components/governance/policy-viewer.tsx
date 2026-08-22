@@ -7,7 +7,7 @@ import {
   CANONICAL_POLICIES,
   EVALUATION_SEMANTICS,
   type PolicyDef,
-} from '@assistiq/contracts';
+} from '@virtual-assistant/contracts';
 import { useGovernanceStore } from '../../lib/stores';
 import { IdChip } from '../ui/badges';
 
@@ -18,7 +18,7 @@ function PolicyCard({ policy, killSwitchEnabled }: { policy: PolicyDef; killSwit
   return (
     <article
       className={clsx(
-        'overflow-hidden rounded-aiq-lg border bg-navy-800 shadow-card',
+        'overflow-hidden rounded-va-lg border bg-navy-800 shadow-card',
         policy.id === 'P-007' && enabled
           ? 'border-danger-500/70 shadow-glow-deny'
           : 'border-navy-600',
@@ -47,7 +47,7 @@ function PolicyCard({ policy, killSwitchEnabled }: { policy: PolicyDef; killSwit
           <p className="mt-1.5 text-sm leading-relaxed text-ink-2">{policy.plainEnglish}</p>
           <div className="mt-2.5 flex flex-wrap gap-1">
             {policy.tools.map((t) => (
-              <span key={t} className="rounded-aiq-sm bg-navy-900 px-1.5 py-0.5 font-mono text-[10px] text-ink-3">
+              <span key={t} className="rounded-va-sm bg-navy-900 px-1.5 py-0.5 font-mono text-[10px] text-ink-3">
                 {t}
               </span>
             ))}
@@ -72,7 +72,7 @@ export function PolicyViewer() {
 
   return (
     <section className="space-y-6">
-      <div className="flex items-start gap-3 rounded-aiq-lg border border-teal-500/40 bg-teal-500/5 px-4 py-3">
+      <div className="flex items-start gap-3 rounded-va-lg border border-teal-500/40 bg-teal-500/5 px-4 py-3">
         <Scale className="mt-0.5 h-4 w-4 shrink-0 text-teal-400" />
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-teal-400">

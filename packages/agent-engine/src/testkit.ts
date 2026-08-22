@@ -5,8 +5,8 @@ import {
   type GuardrailEvent,
   type PolicyId,
   type ToolCallTrace,
-} from '@assistiq/contracts';
-import { memberById } from '@assistiq/mock-apis';
+} from '@virtual-assistant/contracts';
+import { memberById } from '@virtual-assistant/mock-apis';
 import { InMemoryAuditBus } from './audit-bus';
 import { GovernedSession } from './internal/governed-session';
 import { runInputStage, runOutputStage } from './internal/content-safety';

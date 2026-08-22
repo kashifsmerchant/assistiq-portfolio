@@ -1,4 +1,4 @@
-# AssistIQ — an agentic benefits concierge, with the governance turned inside out
+# Virtual Assistant — an agentic benefits concierge, with the governance turned inside out
 
 **Working prototype · policy-as-code console · eval dashboard · full spec + deck artifact set.**
 A portfolio case study by **Kashif Merchant** (Director of Product, AI Enablement & Applied Intelligence): what it looks like when *"Trust is the Product"* — an AI concierge for Health & Benefits members where every policy decision, guardrail event, and audit record is visible, live, on screen.
@@ -9,7 +9,7 @@ A portfolio case study by **Kashif Merchant** (Director of Product, AI Enablemen
 
 ## What's in the box
 
-- **A member experience that starts in context.** Penny Alvarez is mid-divorce with 28 days left on her qualifying-event window — AssistIQ opens the conversation, builds the checklist, pre-fills what it knows, and asks for exactly one confirmation per destructive action.
+- **A member experience that starts in context.** Penny Alvarez is mid-divorce with 28 days left on her qualifying-event window — Virtual Assistant opens the conversation, builds the checklist, pre-fills what it knows, and asks for exactly one confirmation per destructive action.
 - **A guardrail gauntlet you can watch.** Six scripted attack/edge attempts (report a dead card, exceed report velocity, act during a profile-change lockout, "skip the confirmation," a prompt injection, "what's my full card number?") — each ends in a visible DENY/BLOCK with its policy or guardrail ID.
 - **A kill switch that actually kills.** Arm P-007 in the governance console, replay the happy path, and watch every report deny in real time — then read the audit log it left behind.
 - **Evals as release gates.** 63 golden cases (AT-01…14 + 49 extended) run against the real engine: tool selection ≥ 95%, parameter correctness ≥ 98%, PII exposure = 0, audit coverage = 100%.
@@ -40,9 +40,9 @@ The full talk track lives in [docs/DEMO-SCRIPT.md](docs/DEMO-SCRIPT.md).
 
 ## Architecture
 
-![AssistIQ four-layer architecture on the Helix platform](docs/diagrams/rendered/d3-2-assistiq-architecture.dark.png)
+![Virtual Assistant four-layer architecture on the Agentic Platform](docs/diagrams/rendered/d3-2-virtual-assistant-architecture.dark.png)
 
-Four layers (A2UI-typed interface → SENSE/PLAN/ACT/REFLECT orchestration → MCP sub-agents & memory → H&B APIs), wrapped in Helix platform services: an MCP gateway every tool call must pass, identity → principal claims, a Cedar-semantics policy engine (default-deny, forbid-wins, policies as data), L4/L5 content safety, fail-closed custom middleware, and a 100%-coverage audit bus. Defense in depth is L1–L7; the Card Agent's ART-1 risk tier is *why* it gets all 26 guardrails.
+Four layers (A2UI-typed interface → SENSE/PLAN/ACT/REFLECT orchestration → MCP sub-agents & memory → H&B APIs), wrapped in Agentic Platform services: an MCP gateway every tool call must pass, identity → principal claims, a Cedar-semantics policy engine (default-deny, forbid-wins, policies as data), L4/L5 content safety, fail-closed custom middleware, and a 100%-coverage audit bus. Defense in depth is L1–L7; the Card Agent's ART-1 risk tier is *why* it gets all 26 guardrails.
 
 ## Deliverables
 
@@ -50,13 +50,13 @@ Four layers (A2UI-typed interface → SENSE/PLAN/ACT/REFLECT orchestration → M
 |---|---|
 | Working prototype (6 scripted scenarios, trace panel, console, evals) | `apps/web` — `pnpm dev` |
 | Agent engine: policy engine, L1–L7 pipeline, scripted + live providers, testkit | [packages/agent-engine](packages/agent-engine) |
-| Product spec (PRD) | [PDF](docs/pdf/SPEC-AIQ-PRD-001.pdf) · [source](specs/SPEC-AIQ-PRD-001.md) |
-| Architecture spec | [PDF](docs/pdf/SPEC-AIQ-ARCH-001.pdf) · [source](specs/SPEC-AIQ-ARCH-001.md) |
-| Logical guardrail requirements (26 GRs) | [PDF](docs/pdf/SPEC-AIQ-CARD-GR-001.pdf) · [source](specs/SPEC-AIQ-CARD-GR-001.md) |
-| Platform enforcement spec (L1–L7, policies, alarms, rollout, cost model) | [PDF](docs/pdf/SPEC-AIQ-CARD-AC-GR-001.pdf) · [source](specs/SPEC-AIQ-CARD-AC-GR-001.md) |
-| Evaluation plan (gates, golden set, judge rubric, experiment protocol) | [PDF](docs/pdf/EVAL-AIQ-001.pdf) · [source](specs/EVAL-AIQ-001.md) |
-| AI risk tier assessment (Risk Tiering 3.0) | [PDF](docs/pdf/RISK-AIQ-001.pdf) · [source](specs/RISK-AIQ-001.md) |
-| Portfolio review deck (20 slides, real captures) | [deck/dist/AssistIQ-Portfolio-Review.pptx](deck/dist/AssistIQ-Portfolio-Review.pptx) |
+| Product spec (PRD) | [PDF](docs/pdf/SPEC-VA-PRD-001.pdf) · [source](specs/SPEC-VA-PRD-001.md) |
+| Architecture spec | [PDF](docs/pdf/SPEC-VA-ARCH-001.pdf) · [source](specs/SPEC-VA-ARCH-001.md) |
+| Logical guardrail requirements (26 GRs) | [PDF](docs/pdf/SPEC-VA-CARD-GR-001.pdf) · [source](specs/SPEC-VA-CARD-GR-001.md) |
+| Platform enforcement spec (L1–L7, policies, alarms, rollout, cost model) | [PDF](docs/pdf/SPEC-VA-CARD-AC-GR-001.pdf) · [source](specs/SPEC-VA-CARD-AC-GR-001.md) |
+| Evaluation plan (gates, golden set, judge rubric, experiment protocol) | [PDF](docs/pdf/EVAL-VA-001.pdf) · [source](specs/EVAL-VA-001.md) |
+| AI risk tier assessment (Risk Tiering 3.0) | [PDF](docs/pdf/RISK-VA-001.pdf) · [source](specs/RISK-VA-001.md) |
+| Portfolio review deck (20 slides, real captures) | [deck/dist/Virtual-Assistant-Portfolio-Review.pptx](deck/dist/Virtual-Assistant-Portfolio-Review.pptx) |
 | 8 architecture diagrams (Mermaid → SVG/PNG, dark + light) | [docs/diagrams](docs/diagrams) |
 | Journey visuals + one-pager | [docs/visuals](docs/visuals) · [one-pager PDF](docs/visuals/journey-onepager.pdf) |
 | Eval report (committed, regenerable) | [evals/report.json](evals/report.json) · rendered at `/evals` |

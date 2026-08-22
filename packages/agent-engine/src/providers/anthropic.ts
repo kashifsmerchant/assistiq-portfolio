@@ -8,7 +8,7 @@ import {
   type PlannedToolCall,
   type ProviderTurn,
   type ProviderTurnContext,
-} from '@assistiq/contracts';
+} from '@virtual-assistant/contracts';
 
 /**
  * AnthropicProvider — OPTIONAL live mode behind the same LLMProvider

@@ -5,7 +5,7 @@ import type {
   ReflectStage,
   ScenarioId,
   SenseStage,
-} from '@assistiq/contracts';
+} from '@virtual-assistant/contracts';
 
 /**
  * Scripted scenario shape (mock mode). THE COPY IS THE PRODUCT: warm,

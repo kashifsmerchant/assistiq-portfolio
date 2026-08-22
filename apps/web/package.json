@@ -1,5 +1,5 @@
 {
-  "name": "@assistiq/web",
+  "name": "@virtual-assistant/web",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -10,10 +10,10 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@assistiq/agent-engine": "workspace:*",
-    "@assistiq/contracts": "workspace:*",
-    "@assistiq/design-tokens": "workspace:*",
-    "@assistiq/mock-apis": "workspace:*",
+    "@virtual-assistant/agent-engine": "workspace:*",
+    "@virtual-assistant/contracts": "workspace:*",
+    "@virtual-assistant/design-tokens": "workspace:*",
+    "@virtual-assistant/mock-apis": "workspace:*",
     "@fontsource/inter": "^5.0.18",
     "@fontsource/jetbrains-mono": "^5.0.19",
     "@fontsource/space-grotesk": "^5.0.17",

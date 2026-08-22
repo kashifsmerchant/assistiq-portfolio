@@ -1,4 +1,4 @@
-# AssistIQ Domain Pack — Single Source of Truth
+# Virtual Assistant Domain Pack — Single Source of Truth
 
 Everything in this file is **canonical**. Reproduce it faithfully across app, diagrams, specs,
 evals, and deck. Do not invent conflicting facts. Where detail is missing, extend in the same
@@ -14,7 +14,7 @@ style and log the decision (agents: in `docs/decisions/agent-<X>.md`).
 - **Three pillars:** **Clarity** (members understand what happened and what to do next) ·
   **Speed** (resolve in seconds, no hold queues or restarts) · **Trust** (accurate, consistent,
   secure in every interaction).
-- **Tagline:** *Benefits should never add to someone's worst day. AssistIQ makes sure they
+- **Tagline:** *Benefits should never add to someone's worst day. Virtual Assistant makes sure they
   don't.* Proactive (detects the event, builds the plan, executes it) · Personal (pre-fills
   what's known, asks only what's missing) · Trustworthy.
 
@@ -54,7 +54,7 @@ experience did.*
 
 ---
 
-## 2. System architecture (AssistIQ on Helix)
+## 2. System architecture (Virtual Assistant on Agentic Platform)
 
 ### Four-layer platform architecture
 1. **User Interface layer** — mobile app, web portal, voice; chat & voice modalities.
@@ -77,7 +77,7 @@ experience did.*
 4. **H&B APIs layer** — Claims API, Account API, Payments API (all mocked in this prototype
    behind MCP-server-shaped adapters).
 
-### Helix platform services around the agent
+### Agentic Platform services around the agent
 AgentCore-style runtime & gateway (all tool calls pass through the gateway) · identity
 (OAuth/JWT → principal claims) · policy-as-code engine (Cedar-style, default-deny, forbid-wins) ·
 content-safety guardrails (input & output) · observability (structured logs, traces, metrics) ·
@@ -181,7 +181,7 @@ Five scored dimensions, summed to a total that maps to a tier:
 
 **Tier mapping:** total ≥ 20 → **ART-1** (maximum controls) · 15–19 → **ART-2** · ≤ 14 → **ART-3**.
 
-### Canonical AssistIQ risk register (use exactly these rows)
+### Canonical Virtual Assistant risk register (use exactly these rows)
 
 | Component | Inherent | Autonomy | Action Impact | Info Class | Scale | Total | Tier |
 |---|---|---|---|---|---|---|---|
@@ -260,7 +260,7 @@ p95 latency · cost-cap hits.
 - **Synthetic SPD** — 6–8 page fictional "Summary Plan Description" (markdown → chunks with
   IDs) so grounded answers show real citations.
 - **Support line everywhere:** **1-877-555-0110** (fictional). Company references: use
-  "the platform" / "Helix" / "AssistIQ" — never a real employer's internal system names.
+  "the platform" / "Agentic Platform" / "Virtual Assistant" — never a real employer's internal system names.
 
 ## 7. Scenarios S1–S6 (all fully scripted in mock mode)
 

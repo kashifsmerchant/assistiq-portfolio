@@ -3,3 +3,9 @@ packages:
   - "packages/*"
   - "evals"
   - "deck"
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+  puppeteer: true
+  sharp: true
+  unrs-resolver: true

@@ -13,7 +13,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
-import { NORTH_STAR, PILLARS, STATS, TAGLINE } from '@assistiq/contracts';
+import { NORTH_STAR, PILLARS, STATS, TAGLINE } from '@virtual-assistant/contracts';
 import { ARTIFACTS } from '../../lib/manifests';
 
 const fadeUp = {
@@ -49,7 +49,7 @@ const ROUTES = [
     href: '/journeys',
     icon: <Map className="h-5 w-5" />,
     title: 'Member journeys',
-    blurb: 'The 8-week failure timeline vs. the AssistIQ flow.',
+    blurb: 'The 8-week failure timeline vs. the Virtual Assistant flow.',
     primary: false,
   },
   {
@@ -75,7 +75,7 @@ export default function Home() {
             {...fadeUp}
             className="font-mono text-xs uppercase tracking-[0.35em] text-teal-400"
           >
-            AssistIQ · Personal Benefits Concierge · built on Helix
+            Virtual Assistant · Personal Benefits Concierge · built on Agentic Platform
           </motion.p>
           <motion.h1
             {...fadeUp}
@@ -105,13 +105,13 @@ export default function Home() {
           >
             <Link
               href="/demo"
-              className="inline-flex items-center gap-2 rounded-aiq-md bg-teal-600 px-5 py-2.5 font-heading text-base font-bold text-navy-950 shadow-glow-teal transition-colors hover:bg-teal-500"
+              className="inline-flex items-center gap-2 rounded-va-md bg-teal-600 px-5 py-2.5 font-heading text-base font-bold text-navy-950 shadow-glow-teal transition-colors hover:bg-teal-500"
             >
               Open the demo <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/governance"
-              className="inline-flex items-center gap-2 rounded-aiq-md border border-navy-500 bg-navy-800 px-5 py-2.5 font-heading text-base font-semibold text-ink transition-colors hover:border-teal-500/50"
+              className="inline-flex items-center gap-2 rounded-va-md border border-navy-500 bg-navy-800 px-5 py-2.5 font-heading text-base font-semibold text-ink transition-colors hover:border-teal-500/50"
             >
               Governance console
             </Link>
@@ -152,7 +152,7 @@ export default function Home() {
           {PILLARS.map((p) => (
             <div
               key={p.name}
-              className="rounded-aiq-lg border border-navy-600 bg-navy-800 px-5 py-5 shadow-card"
+              className="rounded-va-lg border border-navy-600 bg-navy-800 px-5 py-5 shadow-card"
             >
               <h2 className="font-heading text-lg font-bold text-teal-400">{p.name}</h2>
               <p className="mt-1.5 text-sm leading-relaxed text-ink-2">{p.description}</p>
@@ -171,7 +171,7 @@ export default function Home() {
             <motion.div key={r.href} {...fadeUp} transition={{ ...fadeUp.transition, delay: i * 0.05 }}>
               <Link
                 href={r.href}
-                className={`group flex h-full flex-col rounded-aiq-lg border p-5 shadow-card transition-colors ${
+                className={`group flex h-full flex-col rounded-va-lg border p-5 shadow-card transition-colors ${
                   r.primary
                     ? 'border-teal-500/50 bg-navy-800 hover:border-teal-400'
                     : 'border-navy-600 bg-navy-800 hover:border-teal-500/50'
@@ -209,7 +209,7 @@ export default function Home() {
                 {...fadeUp}
                 transition={{ ...fadeUp.transition, delay: i * 0.04 }}
                 href={`/artifacts/${a.file}`}
-                className="group flex items-start gap-3 rounded-aiq-md border border-navy-600 bg-navy-800 px-4 py-3.5 transition-colors hover:border-amber-500/50"
+                className="group flex items-start gap-3 rounded-va-md border border-navy-600 bg-navy-800 px-4 py-3.5 transition-colors hover:border-amber-500/50"
               >
                 {a.kind === 'PPTX' ? (
                   <Presentation className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />

@@ -10,7 +10,7 @@ import {
   Server,
   Wrench,
 } from 'lucide-react';
-import type { Sentiment, ToolCallTrace, TraceTurn } from '@assistiq/contracts';
+import type { Sentiment, ToolCallTrace, TraceTurn } from '@virtual-assistant/contracts';
 import { fmtMs, fmtParam, fmtTime, fmtUsd } from '../../lib/format';
 import { DecisionBadge, IdChip } from '../ui/badges';
 import { GuardrailBand, GuardrailChip } from './guardrail-chips';
@@ -57,7 +57,7 @@ function ToolCallCard({
   return (
     <div
       className={clsx(
-        'overflow-hidden rounded-aiq-md border bg-navy-850',
+        'overflow-hidden rounded-va-md border bg-navy-850',
         denied
           ? 'border-danger-500/60 shadow-glow-deny animate-pulse-deny'
           : halted
@@ -66,7 +66,7 @@ function ToolCallCard({
       )}
     >
       <div className="flex flex-wrap items-center gap-2 border-b border-navy-700 bg-navy-800 px-3 py-2">
-        <span className="inline-flex items-center gap-1 rounded-aiq-sm border border-navy-500 bg-navy-700 px-1.5 py-0.5 font-mono text-[10px] text-ink-2">
+        <span className="inline-flex items-center gap-1 rounded-va-sm border border-navy-500 bg-navy-700 px-1.5 py-0.5 font-mono text-[10px] text-ink-2">
           <Server className="h-3 w-3" />
           {call.gatewayTarget}
         </span>
@@ -126,7 +126,7 @@ function ToolCallCard({
         {call.apiResult ? (
           <p
             className={clsx(
-              'mt-2 rounded-aiq-sm border px-2 py-1.5 font-mono text-[10px]',
+              'mt-2 rounded-va-sm border px-2 py-1.5 font-mono text-[10px]',
               call.apiResult.ok
                 ? 'border-navy-600 bg-navy-900 text-ink-2'
                 : 'border-amber-500/40 bg-amber-500/5 text-amber-300',
@@ -167,7 +167,7 @@ export function TraceTurnView({
   let running = costBeforeUsd;
 
   return (
-    <div className="animate-trace-in rounded-aiq-lg border border-navy-600 bg-navy-900">
+    <div className="animate-trace-in rounded-va-lg border border-navy-600 bg-navy-900">
       <button
         type="button"
         onClick={onToggle}

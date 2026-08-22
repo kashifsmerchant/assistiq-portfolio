@@ -45,7 +45,7 @@ export default function GovernancePage() {
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       <header>
         <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-teal-400">
-          Helix platform · policy-as-code
+          Agentic Platform · policy-as-code
         </p>
         <h1 className="mt-1 font-heading text-3xl font-bold text-ink">Governance console</h1>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-2">

@@ -2,10 +2,10 @@
 const nextConfig = {
   reactStrictMode: true,
   transpilePackages: [
-    '@assistiq/contracts',
-    '@assistiq/design-tokens',
-    '@assistiq/agent-engine',
-    '@assistiq/mock-apis',
+    '@virtual-assistant/contracts',
+    '@virtual-assistant/design-tokens',
+    '@virtual-assistant/agent-engine',
+    '@virtual-assistant/mock-apis',
   ],
 };
 

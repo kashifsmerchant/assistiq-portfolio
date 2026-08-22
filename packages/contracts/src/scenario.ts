@@ -3,7 +3,7 @@ import type { PolicyDecision } from './audit';
 
 /**
  * Scenario metadata shared by the demo UI, the scripted provider, and the
- * eval runner. The scripted turns themselves live in @assistiq/agent-engine.
+ * eval runner. The scripted turns themselves live in @virtual-assistant/agent-engine.
  */
 
 export interface ScenarioSeed {
@@ -33,7 +33,7 @@ export const SCENARIOS: ScenarioMeta[] = [
     subtitle: 'Proactive checklist, countdown, pre-filled updates, one confirmation',
     before: '8 weeks of failure',
     after: 'Minutes, guided',
-    highlight: 'Starts in context: AssistIQ opens the conversation, not the member.',
+    highlight: 'Starts in context: Virtual Assistant opens the conversation, not the member.',
     seed: { memberId: 'mem-penny', recentReports30d: 1 },
   },
   {

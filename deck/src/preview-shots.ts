@@ -15,7 +15,7 @@ const htmlPath = join(distDir, 'preview.html');
 const shotsDir = join(distDir, 'preview');
 
 if (!existsSync(htmlPath)) {
-  console.error('[deck] deck/dist/preview.html missing — run the build first (pnpm --filter @assistiq/deck build)');
+  console.error('[deck] deck/dist/preview.html missing — run the build first (pnpm --filter @virtual-assistant/deck build)');
   process.exit(1);
 }
 mkdirSync(shotsDir, { recursive: true });

@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 import { clsx } from 'clsx';
 import { ShieldOff } from 'lucide-react';
-import { PRODUCT_NAME } from '@assistiq/contracts';
+import { PRODUCT_NAME } from '@virtual-assistant/contracts';
 import { useGovernanceStore } from '../lib/stores';
 
 const LINKS = [
@@ -31,10 +31,10 @@ export function SiteNav() {
       <nav className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-1 gap-y-1 px-4 py-2.5 sm:px-6">
         <Link href="/" className="mr-3 flex items-baseline gap-2">
           <span className="font-heading text-lg font-bold tracking-tight text-ink">
-            Assist<span className="text-teal-400">IQ</span>
+            Virtual <span className="text-teal-400">Assistant</span>
           </span>
           <span className="hidden font-mono text-[9px] uppercase tracking-[0.25em] text-ink-4 sm:inline">
-            on Helix
+            on Agentic Platform
           </span>
         </Link>
         {LINKS.map((l) => (
@@ -42,7 +42,7 @@ export function SiteNav() {
             key={l.href}
             href={l.href}
             className={clsx(
-              'rounded-aiq-sm px-2.5 py-1.5 text-sm transition-colors',
+              'rounded-va-sm px-2.5 py-1.5 text-sm transition-colors',
               pathname === l.href
                 ? 'bg-navy-700 font-semibold text-teal-300'
                 : 'text-ink-2 hover:bg-navy-800 hover:text-ink',
@@ -54,7 +54,7 @@ export function SiteNav() {
         {killSwitchEnabled ? (
           <Link
             href="/governance"
-            className="ml-auto flex items-center gap-1.5 rounded-aiq-sm border border-danger-500/60 bg-danger-500/10 px-2 py-1 font-mono text-[10px] font-bold text-danger-400 animate-pulse-deny"
+            className="ml-auto flex items-center gap-1.5 rounded-va-sm border border-danger-500/60 bg-danger-500/10 px-2 py-1 font-mono text-[10px] font-bold text-danger-400 animate-pulse-deny"
             title={`${PRODUCT_NAME} kill switch is armed — P-007 forbids all lost/stolen reports`}
           >
             <ShieldOff className="h-3 w-3" />

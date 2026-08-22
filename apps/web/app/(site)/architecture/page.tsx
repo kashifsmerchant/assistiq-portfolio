@@ -16,7 +16,7 @@ function DiagramFigure({ diagram }: { diagram: DiagramEntry }) {
   return (
     <figure
       id={diagram.name}
-      className="overflow-hidden rounded-aiq-lg border border-navy-600 bg-navy-800 shadow-card"
+      className="overflow-hidden rounded-va-lg border border-navy-600 bg-navy-800 shadow-card"
     >
       <div className="border-b border-navy-600 bg-navy-850 px-5 py-3.5">
         <h2 className="font-heading text-lg font-bold text-ink">{diagram.title}</h2>
@@ -27,7 +27,7 @@ function DiagramFigure({ diagram }: { diagram: DiagramEntry }) {
 
       <div className="bg-navy-900 p-4">
         {missing ? (
-          <div className="flex flex-col items-center justify-center gap-2 rounded-aiq-md border border-dashed border-navy-500 px-6 py-14 text-center">
+          <div className="flex flex-col items-center justify-center gap-2 rounded-va-md border border-dashed border-navy-500 px-6 py-14 text-center">
             <ImageOff className="h-6 w-6 text-navy-400" />
             <p className="text-sm text-ink-3">
               <span className="font-mono text-xs">{diagram.name}.dark.svg</span> failed to load —
@@ -63,7 +63,7 @@ export default function ArchitecturePage() {
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <header>
         <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-teal-400">
-          AssistIQ on the Helix platform
+          Virtual Assistant on the Agentic Platform
         </p>
         <h1 className="mt-1 font-heading text-3xl font-bold text-ink">Architecture</h1>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-2">

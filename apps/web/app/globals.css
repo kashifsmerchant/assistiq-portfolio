@@ -1,4 +1,4 @@
-@import '@assistiq/design-tokens/css/tokens.css';
+@import '@virtual-assistant/design-tokens/css/tokens.css';
 
 @tailwind base;
 @tailwind components;

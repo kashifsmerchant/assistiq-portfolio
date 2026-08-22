@@ -1,4 +1,4 @@
-import { SUPPORT_LINE } from '@assistiq/contracts';
+import { SUPPORT_LINE } from '@virtual-assistant/contracts';
 import { AgentMarkdown, EscalationCTA, GuardrailNotice } from '../../../components/a2ui/cards';
 import {
   PhoneAgentRow,

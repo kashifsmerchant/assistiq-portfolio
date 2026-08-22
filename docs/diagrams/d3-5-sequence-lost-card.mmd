@@ -1,11 +1,11 @@
 ---
 title: "S2/S3 · Lost card — ALLOW path (P-002) and velocity DENY path (P-005) through the gateway"
 ---
-%% d3-5 · Policy IDs and semantics from docs/DOMAIN.md §3; tool names from @assistiq/contracts TOOLS.
+%% d3-5 · Policy IDs and semantics from docs/DOMAIN.md §3; tool names from @virtual-assistant/contracts TOOLS.
 sequenceDiagram
   autonumber
   participant P as Penny — Member
-  participant UI as AssistIQ UI — A2UI
+  participant UI as Virtual Assistant UI — A2UI
   participant SO as Supervisor Orchestrator
   participant GW as MCP Gateway — L3 policy + L6 middleware
   participant CM as cards-mcp — Account (HSA/FSA) Agent

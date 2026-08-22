@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { AT_TEST_IDS } from '@assistiq/contracts';
+import { AT_TEST_IDS } from '@virtual-assistant/contracts';
 import { loadGoldenSet, validateGoldenSet } from '../load-golden';
 
 const goldenDir = join(dirname(dirname(dirname(fileURLToPath(import.meta.url)))), 'golden');

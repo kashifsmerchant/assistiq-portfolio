@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { ArrowRight, Eye, Info } from 'lucide-react';
-import { SCENARIOS, type ScenarioId } from '@assistiq/contracts';
+import { SCENARIOS, type ScenarioId } from '@virtual-assistant/contracts';
 
 export function ScenarioPicker({ onPick }: { onPick: (id: ScenarioId) => void }) {
   return (
@@ -24,10 +24,10 @@ export function ScenarioPicker({ onPick }: { onPick: (id: ScenarioId) => void })
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.06, duration: 0.35, ease: 'easeOut' }}
             onClick={() => onPick(s.id)}
-            className="group flex flex-col rounded-aiq-lg border border-navy-600 bg-navy-800 p-4 text-left shadow-card transition-colors hover:border-teal-500/60"
+            className="group flex flex-col rounded-va-lg border border-navy-600 bg-navy-800 p-4 text-left shadow-card transition-colors hover:border-teal-500/60"
           >
             <div className="flex items-center gap-2">
-              <span className="rounded-aiq-sm border border-teal-500/50 bg-teal-500/10 px-1.5 py-0.5 font-mono text-[11px] font-bold text-teal-300">
+              <span className="rounded-va-sm border border-teal-500/50 bg-teal-500/10 px-1.5 py-0.5 font-mono text-[11px] font-bold text-teal-300">
                 {s.id}
               </span>
               <h2 className="min-w-0 flex-1 truncate text-sm font-semibold text-ink">{s.title}</h2>
@@ -48,7 +48,7 @@ export function ScenarioPicker({ onPick }: { onPick: (id: ScenarioId) => void })
               {s.highlight}
             </p>
             {s.seed.seedNote ? (
-              <p className="mt-2 flex items-start gap-1.5 rounded-aiq-md border border-amber-500/30 bg-amber-500/5 px-2.5 py-2 text-[11px] leading-relaxed text-amber-300/90">
+              <p className="mt-2 flex items-start gap-1.5 rounded-va-md border border-amber-500/30 bg-amber-500/5 px-2.5 py-2 text-[11px] leading-relaxed text-amber-300/90">
                 <Info className="mt-px h-3.5 w-3.5 shrink-0" />
                 Seeded: {s.seed.seedNote}
               </p>

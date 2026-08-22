@@ -1,5 +1,5 @@
 /**
- * @assistiq/agent-engine — public surface.
+ * @virtual-assistant/agent-engine — public surface.
  *
  * `createEngine` builds governed sessions (scripted by default, optional
  * Anthropic live mode) over the full L1–L7 pipeline; `runAtCase` is the eval

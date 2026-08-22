@@ -1,4 +1,4 @@
-import { TOOLS } from '@assistiq/contracts';
+import { TOOLS } from '@virtual-assistant/contracts';
 import { AgentMarkdown, ConfirmationDialog } from '../../../components/a2ui/cards';
 import {
   PhoneAgentRow,

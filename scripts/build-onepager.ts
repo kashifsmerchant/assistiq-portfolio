@@ -1,8 +1,8 @@
 /**
- * AssistIQ journey one-pager (Agent F, deliverable D4).
+ * Virtual Assistant journey one-pager (Agent F, deliverable D4).
  *
  * Composes docs/visuals/journey-onepager.pdf — a single letter-LANDSCAPE page:
- *   - title band ("Member journey — before & after AssistIQ")
+ *   - title band ("Member journey — before & after Virtual Assistant")
  *   - the before/after journey-map PNG captured from /visuals/* by
  *     scripts/screenshots.ts (falls back to a clearly-styled fallback box
  *     if the capture is missing — fix: pnpm tsx scripts/screenshots.ts)
@@ -12,7 +12,7 @@
  *   - the verbatim DISCLAIMER in the footer.
  *
  * Same pipeline conventions as scripts/build-pdfs.ts: token styling from
- * @assistiq/design-tokens, base64 @fontsource fonts, Puppeteer print.
+ * @virtual-assistant/design-tokens, base64 @fontsource fonts, Puppeteer print.
  */
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -129,8 +129,8 @@ function buildHtml(): string {
     journeyHtml = `<img class="journey-img" src="${combined.uri}" alt="Before/after member journey map"/>`;
   } else if (before && after) {
     journeyHtml = `<div class="journey-pair">
-      <img class="journey-img" src="${before.uri}" alt="Journey before AssistIQ"/>
-      <img class="journey-img" src="${after.uri}" alt="Journey after AssistIQ"/>
+      <img class="journey-img" src="${before.uri}" alt="Journey before Virtual Assistant"/>
+      <img class="journey-img" src="${after.uri}" alt="Journey after Virtual Assistant"/>
     </div>`;
   } else {
     journeyHtml = placeholderBox('Before/after journey map (docs/visuals/journey-map.png)');
@@ -153,7 +153,7 @@ function buildHtml(): string {
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<title>AssistIQ — Member journey one-pager</title>
+<title>Virtual Assistant — Member journey one-pager</title>
 <style>
 ${buildFontFaces()}
 @page { size: 11in 8.5in; margin: 0; }
@@ -173,7 +173,7 @@ html, body {
 }
 .head { display: flex; justify-content: space-between; align-items: baseline; }
 .brand { font-family: ${font.heading}; font-weight: 700; font-size: 15pt; }
-.brand .iq { color: ${color.teal[400]}; }
+.brand .va { color: ${color.teal[400]}; }
 .brand .platform { color: ${color.text.secondary}; font-weight: 500; font-size: 9pt; margin-left: 8pt; }
 h1 { font-family: ${font.heading}; font-size: 21pt; margin: 0; line-height: 1.15; }
 .tagline { color: ${color.text.secondary}; font-size: 9.5pt; margin-top: 2pt; }
@@ -224,10 +224,10 @@ h1 { font-family: ${font.heading}; font-size: 21pt; margin: 0; line-height: 1.15
 <div class="page">
   <div class="head">
     <div>
-      <h1>Member journey — before &amp; after AssistIQ</h1>
+      <h1>Member journey — before &amp; after Virtual Assistant</h1>
       <div class="tagline"><strong>Trust is the Product.</strong> ${esc(TAGLINE)}</div>
     </div>
-    <div class="brand">Assist<span class="iq">IQ</span><span class="platform">on the Helix platform</span></div>
+    <div class="brand">Virtual <span class="va">Assistant</span><span class="platform">on Agentic Platform</span></div>
   </div>
   <div class="main">
     <div class="left">

@@ -1,5 +1,5 @@
 {
-  "name": "@assistiq/contracts",
+  "name": "@virtual-assistant/contracts",
   "version": "1.0.0",
   "private": true,
   "description": "Frozen shared contracts: IDs, audit schema, A2UI components, trace types, policy inventory, engine API. Do not edit — propose changes in docs/decisions/.",

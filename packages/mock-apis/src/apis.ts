@@ -1,4 +1,4 @@
-import type { CardStatus } from '@assistiq/contracts';
+import type { CardStatus } from '@virtual-assistant/contracts';
 import { CARDS, MEMBERS, type FixtureCard, type FixtureMember } from './fixtures/members';
 import { CLAIMS, RECEIPT_EXTRACTION, type FixtureClaim } from './fixtures/claims';
 import { SPD_CHUNKS, type SpdChunk } from './fixtures/spd';

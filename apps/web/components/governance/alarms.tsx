@@ -88,21 +88,21 @@ export function AlarmsPanel() {
         {ALARMS.map((a) => (
           <article
             key={a.name}
-            className="flex flex-col rounded-aiq-lg border border-navy-600 bg-navy-800 px-4 py-3.5 shadow-card"
+            className="flex flex-col rounded-va-lg border border-navy-600 bg-navy-800 px-4 py-3.5 shadow-card"
           >
             <div className="flex items-center gap-2">
               <span className="text-teal-400">{a.icon}</span>
               <h3 className="text-sm font-semibold text-ink">{a.name}</h3>
               <span
                 className={clsx(
-                  'ml-auto rounded-aiq-sm border px-1.5 py-0.5 font-mono text-[10px] font-bold',
+                  'ml-auto rounded-va-sm border px-1.5 py-0.5 font-mono text-[10px] font-bold',
                   SEVERITY_TONE[a.severity],
                 )}
               >
                 {a.severity}
               </span>
             </div>
-            <p className="mt-2 rounded-aiq-sm border border-navy-600 bg-navy-900 px-2.5 py-1.5 font-mono text-[11px] leading-relaxed text-amber-300/90">
+            <p className="mt-2 rounded-va-sm border border-navy-600 bg-navy-900 px-2.5 py-1.5 font-mono text-[11px] leading-relaxed text-amber-300/90">
               {a.threshold}
             </p>
             <p className="mt-2 text-xs leading-relaxed text-ink-3">{a.detail}</p>

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { AT_TEST_IDS } from '@assistiq/contracts';
+import { AT_TEST_IDS } from '@virtual-assistant/contracts';
 import type { CaseExpected, CaseSetup, GoldenCase, GoldenCategory } from './types';
 
 /**

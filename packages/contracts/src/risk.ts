@@ -1,7 +1,7 @@
 import type { RiskTier } from './ids';
 
 /**
- * AI Risk Tiering 3.0 — framework + canonical AssistIQ register.
+ * AI Risk Tiering 3.0 — framework + canonical Virtual Assistant register.
  * FROZEN — docs/DOMAIN.md §4.
  */
 

@@ -1,5 +1,5 @@
 {
-  "name": "@assistiq/deck",
+  "name": "@virtual-assistant/deck",
   "version": "1.0.0",
   "private": true,
   "description": "Portfolio review deck builder — pptxgenjs, 16:9, design tokens, ~20 slides with real prototype screenshots.",
@@ -10,8 +10,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@assistiq/contracts": "workspace:*",
-    "@assistiq/design-tokens": "workspace:*",
+    "@virtual-assistant/contracts": "workspace:*",
+    "@virtual-assistant/design-tokens": "workspace:*",
     "pptxgenjs": "^3.12.0"
   },
   "devDependencies": {

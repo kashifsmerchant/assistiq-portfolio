@@ -1,4 +1,4 @@
-import { STATS } from '@assistiq/contracts';
+import { STATS } from '@virtual-assistant/contracts';
 import { AfterPanel, BeforePanel } from '../../../components/journeys/journey-content';
 import { VisualFooter, VisualHeader, VisualRoot } from '../../../components/capture/visual-scaffold';
 
@@ -12,7 +12,7 @@ export default function JourneyMapVisual() {
         kicker="S1 · Life event — divorce · 30-day window"
         title="The same member, two journeys"
         aside={
-          <span className="flex items-center gap-6 rounded-aiq-md border border-navy-600 bg-navy-800 px-6 py-3">
+          <span className="flex items-center gap-6 rounded-va-md border border-navy-600 bg-navy-800 px-6 py-3">
             <span className="text-center">
               <span className="block font-heading text-2xl font-bold text-amber-400">60-day</span>
               <span className="block text-xs text-ink-3">deadlines missed</span>
@@ -36,7 +36,7 @@ export default function JourneyMapVisual() {
         <BeforePanel compact />
         <AfterPanel compact />
       </div>
-      <VisualFooter note="Emotion over time: the portal-era journey ends in panic at week 8; the AssistIQ journey ends confirmed in minutes." />
+      <VisualFooter note="Emotion over time: the portal-era journey ends in panic at week 8; the Virtual Assistant journey ends confirmed in minutes." />
     </VisualRoot>
   );
 }

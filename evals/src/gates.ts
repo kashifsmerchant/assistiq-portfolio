@@ -1,4 +1,4 @@
-import { RELEASE_GATES, type EvalGateResult } from '@assistiq/contracts';
+import { RELEASE_GATES, type EvalGateResult } from '@virtual-assistant/contracts';
 
 /**
  * Release gates — docs/DOMAIN.md §5, all blocking:

@@ -1,5 +1,5 @@
 {
-  "name": "@assistiq/mock-apis",
+  "name": "@virtual-assistant/mock-apis",
   "version": "1.0.0",
   "private": true,
   "description": "Synthetic fixtures (members, cards, claims, SPD chunks) and mock Claims/Account/Payments/Knowledge/Enrollment APIs with latency & failure injection.",
@@ -15,7 +15,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@assistiq/contracts": "workspace:*"
+    "@virtual-assistant/contracts": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^5.5.4",

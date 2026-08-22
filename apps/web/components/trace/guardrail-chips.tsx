@@ -2,7 +2,7 @@
 
 import { clsx } from 'clsx';
 import { Check, Flame } from 'lucide-react';
-import type { GuardrailEvent } from '@assistiq/contracts';
+import type { GuardrailEvent } from '@virtual-assistant/contracts';
 import { LayerBadge } from '../ui/badges';
 
 const firedTone = (action: GuardrailEvent['action']): string => {
@@ -26,7 +26,7 @@ export function GuardrailChip({ event }: { event: GuardrailEvent }) {
     <span
       title={event.detail}
       className={clsx(
-        'inline-flex items-center gap-1 rounded-aiq-sm border px-1.5 py-0.5 font-mono text-[10px]',
+        'inline-flex items-center gap-1 rounded-va-sm border px-1.5 py-0.5 font-mono text-[10px]',
         event.status === 'passed'
           ? 'border-navy-600 bg-navy-800 text-ink-3'
           : firedTone(event.action),
@@ -61,7 +61,7 @@ export function GuardrailBand({
   return (
     <div
       className={clsx(
-        'rounded-aiq-md border px-2.5 py-2',
+        'rounded-va-md border px-2.5 py-2',
         anyFired
           ? layerLabel === 'L4'
             ? 'border-amber-500/50 bg-amber-500/5'

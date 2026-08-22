@@ -1,4 +1,4 @@
-import { STATS } from '@assistiq/contracts';
+import { STATS } from '@virtual-assistant/contracts';
 import {
   AfterPanel,
   BeforePanel,
@@ -6,7 +6,7 @@ import {
   RealMomentCard,
 } from '../../../components/journeys/journey-content';
 
-export const metadata = { title: 'AssistIQ — Member journeys' };
+export const metadata = { title: 'Virtual Assistant — Member journeys' };
 
 export default function JourneysPage() {
   return (

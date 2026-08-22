@@ -1,23 +1,23 @@
 {
-  "name": "assistiq-portfolio",
+  "name": "virtual-assistant-portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "AssistIQ — agentic benefits concierge on an enterprise agent platform. Portfolio case study by Kashif Merchant.",
+  "description": "Virtual Assistant — agentic benefits concierge on an enterprise agent platform. Portfolio case study by Kashif Merchant.",
   "engines": {
     "node": ">=18.17"
   },
   "scripts": {
-    "dev": "pnpm --filter @assistiq/web dev",
+    "dev": "pnpm --filter @virtual-assistant/web dev",
     "build": "pnpm -r build",
-    "lint": "pnpm --filter @assistiq/web lint",
+    "lint": "pnpm --filter @virtual-assistant/web lint",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r --if-present test",
-    "eval": "pnpm --filter @assistiq/evals eval",
+    "eval": "pnpm --filter @virtual-assistant/evals eval",
     "build:diagrams": "bash scripts/render-diagrams.sh",
     "build:pdfs": "tsx scripts/build-pdfs.ts",
-    "build:deck": "pnpm --filter @assistiq/deck build",
+    "build:deck": "pnpm --filter @virtual-assistant/deck build",
     "screenshots": "tsx scripts/screenshots.ts",
-    "build:artifacts": "pnpm build:diagrams && pnpm build:pdfs && pnpm --filter @assistiq/evals eval && pnpm build:deck"
+    "build:artifacts": "pnpm build:diagrams && pnpm build:pdfs && pnpm --filter @virtual-assistant/evals eval && pnpm build:deck"
   },
   "devDependencies": {
     "@mermaid-js/mermaid-cli": "^10.9.1",

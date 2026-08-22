@@ -1,13 +1,13 @@
-import { DISCLAIMER, PRODUCT_NAME, SUPPORT_LINE, type EvalReport } from '@assistiq/contracts';
-// NOTE: relative source import because @assistiq/design-tokens is not yet a
-// declared dependency of @assistiq/evals and lane agents must not run
+import { DISCLAIMER, PRODUCT_NAME, SUPPORT_LINE, type EvalReport } from '@virtual-assistant/contracts';
+// NOTE: relative source import because @virtual-assistant/design-tokens is not yet a
+// declared dependency of @virtual-assistant/evals and lane agents must not run
 // `pnpm add` (docs/PLAN.md A6). Same single source of truth — see
 // docs/decisions/agent-f.md for the proposed package.json change.
 import { color, font, radius, semantic } from '../../packages/design-tokens/src/tokens';
 
 /**
  * Standalone, token-styled evals/report.html. All colors come from
- * @assistiq/design-tokens (resolved at generation time — nothing hardcoded
+ * @virtual-assistant/design-tokens (resolved at generation time — nothing hardcoded
  * here); no external assets, so the file opens offline.
  */
 

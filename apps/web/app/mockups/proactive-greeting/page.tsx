@@ -10,7 +10,7 @@ import {
 
 export const metadata = { title: 'Mockup — proactive greeting' };
 
-/** S1 opening: AssistIQ starts the conversation — the member never had to ask. */
+/** S1 opening: Virtual Assistant starts the conversation — the member never had to ask. */
 export default function ProactiveGreetingMockup() {
   return (
     <PhoneFrame id="capture">

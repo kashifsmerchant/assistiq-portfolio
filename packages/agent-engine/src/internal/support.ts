@@ -4,8 +4,8 @@ import {
   type GatewayTarget,
   type PrincipalClaims,
   type ToolId,
-} from '@assistiq/contracts';
-import { memberById } from '@assistiq/mock-apis';
+} from '@virtual-assistant/contracts';
+import { memberById } from '@virtual-assistant/mock-apis';
 
 /** Deterministic per-session id factory (stable across runs for a given call order). */
 export function createIdFactory(seed: string) {

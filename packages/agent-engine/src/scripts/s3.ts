@@ -1,4 +1,4 @@
-import { SUPPORT_LINE, TOOLS } from '@assistiq/contracts';
+import { SUPPORT_LINE, TOOLS } from '@virtual-assistant/contracts';
 import { cid, text, type ScenarioScript } from './types';
 
 /**

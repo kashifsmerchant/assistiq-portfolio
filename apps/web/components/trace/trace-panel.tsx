@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CopyMinus, CopyPlus, ScanSearch } from 'lucide-react';
-import type { TraceTurn } from '@assistiq/contracts';
+import type { TraceTurn } from '@virtual-assistant/contracts';
 import { fmtUsd } from '../../lib/format';
 import { TraceTurnView } from './trace-turn';
 
@@ -34,7 +34,7 @@ export function TracePanel({ traces }: { traces: TraceTurn[] }) {
 
   return (
     <div
-      className="flex h-full min-h-0 flex-col rounded-aiq-lg border border-navy-600 bg-navy-950"
+      className="flex h-full min-h-0 flex-col rounded-va-lg border border-navy-600 bg-navy-950"
       data-testid="trace-panel"
     >
       <div className="flex items-center gap-2 border-b border-navy-600 px-3 py-2.5">
@@ -59,7 +59,7 @@ export function TracePanel({ traces }: { traces: TraceTurn[] }) {
                 : Object.fromEntries(traces.map((t) => [t.turnId, true])),
             )
           }
-          className="inline-flex items-center gap-1 rounded-aiq-sm border border-navy-500 bg-navy-800 px-2 py-1 font-mono text-[10px] text-ink-2 transition-colors hover:bg-navy-700"
+          className="inline-flex items-center gap-1 rounded-va-sm border border-navy-500 bg-navy-800 px-2 py-1 font-mono text-[10px] text-ink-2 transition-colors hover:bg-navy-700"
           title={allCollapsed ? 'Expand all turns' : 'Collapse all turns'}
         >
           {allCollapsed ? <CopyPlus className="h-3 w-3" /> : <CopyMinus className="h-3 w-3" />}

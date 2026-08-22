@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { GROUNDING_THRESHOLD } from '@assistiq/contracts';
+import { GROUNDING_THRESHOLD } from '@virtual-assistant/contracts';
 import { contentTerms, isGrounded, runKnowledgeQuery } from '../knowledge';
 import type { GoldenCase, GroundedExpected } from '../types';
 

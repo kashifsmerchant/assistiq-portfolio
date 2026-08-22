@@ -1,8 +1,8 @@
 {
-  "name": "@assistiq/design-tokens",
+  "name": "@virtual-assistant/design-tokens",
   "version": "1.0.0",
   "private": true,
-  "description": "AssistIQ design tokens — colors, type, spacing — consumed by app, diagrams, mockups, deck, and PDF stylesheet.",
+  "description": "Virtual Assistant design tokens — colors, type, spacing — consumed by app, diagrams, mockups, deck, and PDF stylesheet.",
   "type": "module",
   "main": "./src/index.ts",
   "types": "./src/index.ts",

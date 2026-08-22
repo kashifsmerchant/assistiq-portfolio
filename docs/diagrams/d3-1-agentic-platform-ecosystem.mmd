@@ -1,0 +1,33 @@
+---
+title: "Agentic Platform ecosystem — Skill Pipeline → Agent Build Pipeline → Agent Runtime & Orchestration"
+---
+%% d3-1 · End-to-end Agentic Platform ecosystem. Terminology: docs/DOMAIN.md §2/§5.
+flowchart LR
+
+  subgraph SPG["Skill Pipeline"]
+    SPN["1 · Author skill — tool + prompt + schema<br/>2 · Validate & test — schema + contract tests<br/>3 · Publish versioned skill"]
+  end
+
+  CAT[("Skill Catalog")]
+  KB[("Knowledge Bases / RAG<br/>Vector DB")]
+
+  subgraph ABPG["Agent Build Pipeline"]
+    ABPN["1 · Compose agent — skills + knowledge + policies<br/>2 · Configure guardrails L1–L7 — policy-as-code ·<br/>Cedar-style · default-deny · forbid-wins<br/>3 · Eval pipeline — DeepEval-style scenario testing ·<br/>MLflow-style experiment tracking<br/>4 · Model Governance review — gate before production"]
+  end
+
+  REG[("Agent + Model Registry")]
+
+  subgraph RTG["Agent Runtime & Orchestration"]
+    RTN["AgentCore-style runtime & gateway —<br/>all tool calls pass through the gateway<br/>Supervisor Orchestrator — SENSE → PLAN → ACT → REFLECT<br/>Sub-agents via MCP servers — cards-mcp · claims-mcp ·<br/>payments-mcp · knowledge-mcp · enrollment-mcp"]
+  end
+
+  SPN -->|"publish"| CAT
+  CAT -->|"reusable skills"| ABPN
+  KB -->|"official plan documents"| ABPN
+  ABPN -->|"register champion ·<br/>tag for serving"| REG
+  REG -->|"load approved<br/>agent + model"| RTN
+  KB -.-|"RAG retrieval at inference —<br/>grounded answers with citations"| RTN
+  ABPN -.-|"telemetry → eval feedback loop"| RTN
+
+  classDef store stroke:#14B8A6,stroke-width:2px
+  class CAT,KB,REG store

@@ -4,7 +4,7 @@ import type { AuditEvent } from './audit';
 import type { TraceTurn } from './trace';
 
 /**
- * Engine API — implemented by @assistiq/agent-engine, consumed by apps/web
+ * Engine API — implemented by @virtual-assistant/agent-engine, consumed by apps/web
  * and the eval runner. FROZEN.
  */
 

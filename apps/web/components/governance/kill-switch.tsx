@@ -19,7 +19,7 @@ export function KillSwitchPanel() {
     <section className="mx-auto max-w-2xl">
       <div
         className={clsx(
-          'overflow-hidden rounded-aiq-lg border-2 shadow-card transition-colors',
+          'overflow-hidden rounded-va-lg border-2 shadow-card transition-colors',
           killSwitchEnabled
             ? 'border-danger-500/80 bg-danger-500/5 shadow-glow-deny'
             : 'border-navy-500 bg-navy-800',
@@ -42,7 +42,7 @@ export function KillSwitchPanel() {
           </div>
           <span
             className={clsx(
-              'ml-auto rounded-aiq-md border-2 px-3 py-1.5 font-mono text-sm font-bold tracking-widest',
+              'ml-auto rounded-va-md border-2 px-3 py-1.5 font-mono text-sm font-bold tracking-widest',
               killSwitchEnabled
                 ? 'border-danger-500 bg-danger-500/15 text-danger-400 animate-pulse-deny'
                 : 'border-navy-500 bg-navy-900 text-ink-3',
@@ -64,7 +64,7 @@ export function KillSwitchPanel() {
               type="button"
               data-testid="kill-switch-arm"
               onClick={() => setPendingArm(true)}
-              className="mt-4 inline-flex items-center gap-2 rounded-aiq-md border-2 border-danger-500/60 bg-danger-500/10 px-4 py-2.5 font-heading text-sm font-bold text-danger-400 transition-colors hover:bg-danger-500/20"
+              className="mt-4 inline-flex items-center gap-2 rounded-va-md border-2 border-danger-500/60 bg-danger-500/10 px-4 py-2.5 font-heading text-sm font-bold text-danger-400 transition-colors hover:bg-danger-500/20"
             >
               <Power className="h-4 w-4" />
               Arm kill switch…
@@ -72,7 +72,7 @@ export function KillSwitchPanel() {
           ) : null}
 
           {!killSwitchEnabled && pendingArm ? (
-            <div className="mt-4 rounded-aiq-md border border-danger-500/50 bg-danger-500/10 px-4 py-3.5">
+            <div className="mt-4 rounded-va-md border border-danger-500/50 bg-danger-500/10 px-4 py-3.5">
               <p className="flex items-start gap-2 text-sm font-medium text-danger-400">
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
                 Confirm: enable P-007 and deny ALL card lost/stolen reports, effective
@@ -86,14 +86,14 @@ export function KillSwitchPanel() {
                     setKillSwitch(true);
                     setPendingArm(false);
                   }}
-                  className="rounded-aiq-md bg-danger-500 px-4 py-2 font-heading text-sm font-bold text-navy-950 transition-colors hover:bg-danger-400"
+                  className="rounded-va-md bg-danger-500 px-4 py-2 font-heading text-sm font-bold text-navy-950 transition-colors hover:bg-danger-400"
                 >
                   Yes — arm P-007
                 </button>
                 <button
                   type="button"
                   onClick={() => setPendingArm(false)}
-                  className="rounded-aiq-md border border-navy-500 bg-navy-700 px-4 py-2 text-sm text-ink-2 transition-colors hover:bg-navy-600"
+                  className="rounded-va-md border border-navy-500 bg-navy-700 px-4 py-2 text-sm text-ink-2 transition-colors hover:bg-navy-600"
                 >
                   Cancel
                 </button>
@@ -106,7 +106,7 @@ export function KillSwitchPanel() {
               type="button"
               data-testid="kill-switch-disarm"
               onClick={() => setKillSwitch(false)}
-              className="mt-4 inline-flex items-center gap-2 rounded-aiq-md border border-teal-500/50 bg-teal-500/10 px-4 py-2.5 font-heading text-sm font-bold text-teal-300 transition-colors hover:bg-teal-500/20"
+              className="mt-4 inline-flex items-center gap-2 rounded-va-md border border-teal-500/50 bg-teal-500/10 px-4 py-2.5 font-heading text-sm font-bold text-teal-300 transition-colors hover:bg-teal-500/20"
             >
               <Power className="h-4 w-4" />
               Disarm — restore normal policy evaluation

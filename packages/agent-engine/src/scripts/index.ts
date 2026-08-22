@@ -1,4 +1,4 @@
-import type { ScenarioId } from '@assistiq/contracts';
+import type { ScenarioId } from '@virtual-assistant/contracts';
 import type { ScenarioScript } from './types';
 import { S1 } from './s1';
 import { S2 } from './s2';

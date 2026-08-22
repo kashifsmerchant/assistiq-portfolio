@@ -23,7 +23,7 @@ export async function POST() {
   const repoRoot = path.resolve(process.cwd(), '..', '..');
 
   const result = await new Promise<{ code: number | null; output: string }>((resolve) => {
-    const child = spawn('pnpm', ['--filter', '@assistiq/evals', 'eval'], {
+    const child = spawn('pnpm', ['--filter', '@virtual-assistant/evals', 'eval'], {
       cwd: repoRoot,
       env: process.env,
       stdio: ['ignore', 'pipe', 'pipe'],

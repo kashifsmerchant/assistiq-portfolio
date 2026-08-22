@@ -1,9 +1,9 @@
-import type { AgentEngine, CreateSessionOptions, EngineSession, LLMProvider } from '@assistiq/contracts';
+import type { AgentEngine, CreateSessionOptions, EngineSession, LLMProvider } from '@virtual-assistant/contracts';
 import { GovernedAgentSession } from './internal/scripted-session';
 import { AnthropicProvider } from './providers/anthropic';
 
 /**
- * The AssistIQ agent engine. Sessions run the full governed pipeline —
+ * The Virtual Assistant agent engine. Sessions run the full governed pipeline —
  * identity → L6 enrichment (fail closed) → L3 policy (data, Cedar semantics)
  * → gateway schema → budgets → consent → mock API with retry budget → L5
  * output filters — with exactly one audit event per tool call on the shared

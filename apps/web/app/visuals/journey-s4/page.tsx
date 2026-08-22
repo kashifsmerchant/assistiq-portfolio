@@ -27,7 +27,7 @@ export default function JourneyS4Visual() {
         />
         <JourneyStrip
           tone="allow"
-          heading="With AssistIQ: reason → fix → filed"
+          heading="With Virtual Assistant: reason → fix → filed"
           duration="90 sec"
           steps={[
             { label: '0–30 s', text: '“Why was my claim denied?” — CLM-2214 pulled, EOB-197 translated: the receipt shows a total only.' },

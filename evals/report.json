@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-14T20:39:56.735Z",
+  "generatedAt": "2026-08-22T03:58:00.560Z",
   "gates": [
     {
       "id": "tool-selection",
@@ -937,7 +937,7 @@
       "champion": false
     },
     {
-      "runId": "run-2026-07-14-champion",
+      "runId": "run-2026-08-22-champion",
       "params": {
         "temperature": 0,
         "provider": "scripted",

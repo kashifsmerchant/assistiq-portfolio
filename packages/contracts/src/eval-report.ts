@@ -1,7 +1,7 @@
 import type { AtTestId } from './ids';
 
 /**
- * Shape of evals/report.json — written by the eval runner (@assistiq/evals),
+ * Shape of evals/report.json — written by the eval runner (@virtual-assistant/evals),
  * rendered by /evals in apps/web. The runner also writes a copy to
  * apps/web/public/eval-report.json so the dashboard can fetch it.
  */

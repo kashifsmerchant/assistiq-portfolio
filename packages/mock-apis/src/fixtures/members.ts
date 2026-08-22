@@ -1,4 +1,4 @@
-import type { CardStatus } from '@assistiq/contracts';
+import type { CardStatus } from '@virtual-assistant/contracts';
 
 /**
  * Synthetic personas. Entirely fictional — no real member data.

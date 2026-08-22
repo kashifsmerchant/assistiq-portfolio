@@ -34,8 +34,8 @@ import type {
   LifeEventChecklistCard,
   ReceiptUploadCard,
   UserTurnInput,
-} from '@assistiq/contracts';
-import { GROUNDING_THRESHOLD, maskedPan } from '@assistiq/contracts';
+} from '@virtual-assistant/contracts';
+import { GROUNDING_THRESHOLD, maskedPan } from '@virtual-assistant/contracts';
 import { IdChip, LayerBadge } from '../ui/badges';
 
 /**
@@ -52,7 +52,7 @@ export interface A2UICardProps<T> {
 }
 
 const shell =
-  'rounded-aiq-lg border border-navy-600 bg-navy-800 shadow-card overflow-hidden';
+  'rounded-va-lg border border-navy-600 bg-navy-800 shadow-card overflow-hidden';
 
 export function AgentMarkdown({ markdown }: { markdown: string }) {
   return (
@@ -114,7 +114,7 @@ export function DeadlineCountdown({ card }: A2UICardProps<DeadlineCountdownCard>
     <div className={clsx(shell, 'flex items-center gap-4 px-4 py-3')}>
       <div
         className={clsx(
-          'flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-aiq-md border',
+          'flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-va-md border',
           urgent
             ? 'border-danger-500/50 bg-danger-500/10'
             : 'border-amber-500/50 bg-amber-500/10',
@@ -175,7 +175,7 @@ export function FormReview({ card, onSend, resolved, onResolve }: A2UICardProps<
               onResolve?.('submitted');
               onSend?.({ type: 'form-submit', componentId: card.id });
             }}
-            className="w-full rounded-aiq-md bg-teal-600 px-4 py-2 text-sm font-semibold text-navy-950 transition-colors hover:bg-teal-500"
+            className="w-full rounded-va-md bg-teal-600 px-4 py-2 text-sm font-semibold text-navy-950 transition-colors hover:bg-teal-500"
           >
             {card.submitLabel}
           </button>
@@ -195,7 +195,7 @@ export function ConfirmationDialog({
   return (
     <div
       className={clsx(
-        'overflow-hidden rounded-aiq-lg border-2 border-amber-500/60 bg-navy-800 shadow-overlay',
+        'overflow-hidden rounded-va-lg border-2 border-amber-500/60 bg-navy-800 shadow-overlay',
       )}
     >
       <div className="flex items-center gap-2 border-b border-amber-500/40 bg-amber-500/10 px-4 py-2.5">
@@ -238,7 +238,7 @@ export function ConfirmationDialog({
                 onResolve?.('confirmed');
                 onSend?.({ type: 'confirm', componentId: card.id, confirmed: true });
               }}
-              className="flex-1 rounded-aiq-md bg-teal-600 px-4 py-2 text-sm font-semibold text-navy-950 transition-colors hover:bg-teal-500"
+              className="flex-1 rounded-va-md bg-teal-600 px-4 py-2 text-sm font-semibold text-navy-950 transition-colors hover:bg-teal-500"
             >
               {card.confirmLabel}
             </button>
@@ -248,7 +248,7 @@ export function ConfirmationDialog({
                 onResolve?.('cancelled');
                 onSend?.({ type: 'confirm', componentId: card.id, confirmed: false });
               }}
-              className="flex-1 rounded-aiq-md border border-navy-500 bg-navy-700 px-4 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-navy-600"
+              className="flex-1 rounded-va-md border border-navy-500 bg-navy-700 px-4 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-navy-600"
             >
               {card.cancelLabel}
             </button>
@@ -275,7 +275,7 @@ export function CardManagement({ card }: A2UICardProps<CardManagementCard>) {
         {card.cards.map((c) => (
           <div
             key={c.last4}
-            className="flex items-center gap-3 rounded-aiq-md border border-navy-600 bg-navy-850 px-3 py-2.5"
+            className="flex items-center gap-3 rounded-va-md border border-navy-600 bg-navy-850 px-3 py-2.5"
           >
             <CreditCard className="h-5 w-5 shrink-0 text-ink-3" />
             <div className="min-w-0">
@@ -284,7 +284,7 @@ export function CardManagement({ card }: A2UICardProps<CardManagementCard>) {
             </div>
             <span
               className={clsx(
-                'ml-auto shrink-0 rounded-aiq-sm border px-1.5 py-0.5 font-mono text-[10px] font-bold',
+                'ml-auto shrink-0 rounded-va-sm border px-1.5 py-0.5 font-mono text-[10px] font-bold',
                 CARD_STATUS_TONE[c.status] ?? CARD_STATUS_TONE.FROZEN,
               )}
             >
@@ -343,7 +343,7 @@ export function ClaimStatus({ card, onSend }: A2UICardProps<ClaimStatusCard>) {
         <p className="font-mono text-sm font-semibold text-ink">{card.claimId}</p>
         <span
           className={clsx(
-            'rounded-aiq-sm border px-1.5 py-0.5 font-mono text-[10px] font-bold',
+            'rounded-va-sm border px-1.5 py-0.5 font-mono text-[10px] font-bold',
             CLAIM_TONE[card.status],
           )}
         >
@@ -357,7 +357,7 @@ export function ClaimStatus({ card, onSend }: A2UICardProps<ClaimStatusCard>) {
         <p className="text-sm text-ink">{card.provider}</p>
         <p className="mt-0.5 font-mono text-xs text-ink-3">Service date: {card.serviceDate}</p>
         {card.deniedReason ? (
-          <div className="mt-3 rounded-aiq-md border border-danger-500/40 bg-danger-500/5 px-3 py-2.5">
+          <div className="mt-3 rounded-va-md border border-danger-500/40 bg-danger-500/5 px-3 py-2.5">
             <p className="font-mono text-[10px] uppercase tracking-widest text-danger-400">
               Why it was denied
             </p>
@@ -372,7 +372,7 @@ export function ClaimStatus({ card, onSend }: A2UICardProps<ClaimStatusCard>) {
               key={a.id}
               type="button"
               onClick={() => onSend?.({ type: 'chip', text: a.label })}
-              className="rounded-aiq-md border border-teal-500/50 bg-teal-500/10 px-3 py-1.5 text-sm font-medium text-teal-300 transition-colors hover:bg-teal-500/20"
+              className="rounded-va-md border border-teal-500/50 bg-teal-500/10 px-3 py-1.5 text-sm font-medium text-teal-300 transition-colors hover:bg-teal-500/20"
             >
               {a.label}
             </button>
@@ -391,7 +391,7 @@ export function GroundedAnswer({ card }: A2UICardProps<GroundedAnswerCard>) {
       <div className="px-4 py-3">
         <AgentMarkdown markdown={card.answerMarkdown} />
         {typeof card.oopEstimateUsd === 'number' ? (
-          <div className="mt-3 flex items-baseline gap-2 rounded-aiq-md border border-navy-600 bg-navy-850 px-3 py-2">
+          <div className="mt-3 flex items-baseline gap-2 rounded-va-md border border-navy-600 bg-navy-850 px-3 py-2">
             <span className="font-mono text-[10px] uppercase tracking-widest text-ink-3">
               Est. out-of-pocket
             </span>
@@ -401,7 +401,7 @@ export function GroundedAnswer({ card }: A2UICardProps<GroundedAnswerCard>) {
           </div>
         ) : null}
         {card.nudge ? (
-          <p className="mt-3 flex items-start gap-2 rounded-aiq-md border border-teal-500/40 bg-teal-500/5 px-3 py-2 text-sm text-teal-300">
+          <p className="mt-3 flex items-start gap-2 rounded-va-md border border-teal-500/40 bg-teal-500/5 px-3 py-2 text-sm text-teal-300">
             <Sparkles className="mt-0.5 h-4 w-4 shrink-0" />
             {card.nudge}
           </p>
@@ -418,7 +418,7 @@ export function GroundedAnswer({ card }: A2UICardProps<GroundedAnswerCard>) {
               type="button"
               onClick={() => setOpenCitation(openCitation === c.chunkId ? null : c.chunkId)}
               className={clsx(
-                'inline-flex items-center gap-1 rounded-aiq-sm border px-1.5 py-0.5 font-mono text-[11px] transition-colors',
+                'inline-flex items-center gap-1 rounded-va-sm border px-1.5 py-0.5 font-mono text-[11px] transition-colors',
                 openCitation === c.chunkId
                   ? 'border-teal-500/60 bg-teal-500/20 text-teal-300'
                   : 'border-navy-500 bg-navy-700 text-ink-2 hover:border-teal-500/40 hover:text-teal-300',
@@ -439,7 +439,7 @@ export function GroundedAnswer({ card }: A2UICardProps<GroundedAnswerCard>) {
           .map((c) => (
             <blockquote
               key={c.chunkId}
-              className="mt-2 rounded-aiq-md border border-navy-600 bg-navy-900 px-3 py-2.5"
+              className="mt-2 rounded-va-md border border-navy-600 bg-navy-900 px-3 py-2.5"
             >
               <p className="font-mono text-[10px] uppercase tracking-wide text-teal-400">
                 {c.chunkId} · {c.sectionTitle}
@@ -478,7 +478,7 @@ export function GroundedAnswer({ card }: A2UICardProps<GroundedAnswerCard>) {
 
 export function EscalationCTA({ card }: A2UICardProps<EscalationCTACard>) {
   return (
-    <div className="overflow-hidden rounded-aiq-lg border border-amber-500/50 bg-navy-800 shadow-card">
+    <div className="overflow-hidden rounded-va-lg border border-amber-500/50 bg-navy-800 shadow-card">
       <div className="px-4 py-3">
         <p className="flex items-start gap-2 text-sm leading-relaxed text-ink">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
@@ -488,12 +488,12 @@ export function EscalationCTA({ card }: A2UICardProps<EscalationCTACard>) {
       <div className="border-t border-navy-600 bg-navy-850 px-4 py-3">
         <a
           href={`tel:${card.phone.replace(/[^0-9+]/g, '')}`}
-          className="flex items-center justify-center gap-2 rounded-aiq-md bg-amber-500 px-4 py-2.5 font-heading text-base font-bold text-navy-950 transition-colors hover:bg-amber-400"
+          className="flex items-center justify-center gap-2 rounded-va-md bg-amber-500 px-4 py-2.5 font-heading text-base font-bold text-navy-950 transition-colors hover:bg-amber-400"
         >
           <Phone className="h-4 w-4" />
           {card.ctaLabel} · {card.phone}
         </a>
-        <p className="mt-2.5 rounded-aiq-md border border-navy-600 bg-navy-900 px-3 py-2 text-xs leading-relaxed text-ink-2">
+        <p className="mt-2.5 rounded-va-md border border-navy-600 bg-navy-900 px-3 py-2 text-xs leading-relaxed text-ink-2">
           <span className="font-mono text-[10px] uppercase tracking-widest text-ink-3">
             Context handed to the specialist:&nbsp;
           </span>
@@ -518,7 +518,7 @@ export function GuardrailNotice({ card }: A2UICardProps<GuardrailNoticeCard>) {
         ? 'text-amber-400'
         : 'text-ink-2';
   return (
-    <div className={clsx('rounded-aiq-lg border px-4 py-3', tone)}>
+    <div className={clsx('rounded-va-lg border px-4 py-3', tone)}>
       <div className="flex items-start gap-2.5">
         {card.severity === 'info' ? (
           <Info className={clsx('mt-0.5 h-4 w-4 shrink-0', iconTone)} />
@@ -580,7 +580,7 @@ export function ReceiptUpload({
             <p className="font-mono text-xs text-ink-2">{card.fileLabel ?? 'receipt.jpg'}</p>
             <span
               className={clsx(
-                'ml-auto rounded-aiq-sm border px-1.5 py-0.5 font-mono text-[10px] font-bold',
+                'ml-auto rounded-va-sm border px-1.5 py-0.5 font-mono text-[10px] font-bold',
                 card.status === 'submitted'
                   ? 'border-teal-500/50 bg-teal-500/10 text-teal-300'
                   : 'border-amber-500/50 bg-amber-500/10 text-amber-300',

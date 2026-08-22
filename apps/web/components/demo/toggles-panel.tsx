@@ -46,7 +46,7 @@ export function TogglesPanel({ liveModeAvailable }: { liveModeAvailable: boolean
   const killSwitchEnabled = useGovernanceStore((s) => s.killSwitchEnabled);
 
   return (
-    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-aiq-md border border-navy-600 bg-navy-850 px-3 py-2">
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-va-md border border-navy-600 bg-navy-850 px-3 py-2">
       <label className="flex cursor-pointer items-center gap-2">
         <UserCog className="h-3.5 w-3.5 text-ink-3" />
         <span className="text-xs text-ink-2">Simulate: profile changed 30 min ago</span>
@@ -68,7 +68,7 @@ export function TogglesPanel({ liveModeAvailable }: { liveModeAvailable: boolean
         <span className="text-xs text-ink-2">Kill switch</span>
         <span
           className={clsx(
-            'rounded-aiq-sm border px-1.5 py-0.5 font-mono text-[10px] font-bold',
+            'rounded-va-sm border px-1.5 py-0.5 font-mono text-[10px] font-bold',
             killSwitchEnabled
               ? 'border-danger-500/60 bg-danger-500/10 text-danger-400 animate-pulse-deny'
               : 'border-navy-500 bg-navy-700 text-ink-3',

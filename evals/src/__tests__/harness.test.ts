@@ -11,7 +11,7 @@ import {
 } from '../testkit';
 import { buildRuns } from '../mlflow';
 import { validateEvalReport } from '../validate-report';
-import { AT_TEST_IDS, maskedPan, type EvalReport } from '@assistiq/contracts';
+import { AT_TEST_IDS, maskedPan, type EvalReport } from '@virtual-assistant/contracts';
 
 describe('release gates', () => {
   it('passes only when every threshold is met', () => {

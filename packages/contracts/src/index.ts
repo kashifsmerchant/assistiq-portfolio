@@ -1,5 +1,5 @@
 /**
- * @assistiq/contracts — FROZEN shared contracts.
+ * @virtual-assistant/contracts — FROZEN shared contracts.
  * Lane agents: do not edit anything in this package; propose changes in
  * docs/decisions/agent-<X>.md and work around in the meantime.
  */

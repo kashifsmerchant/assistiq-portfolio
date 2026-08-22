@@ -1,5 +1,5 @@
 {
-  "name": "@assistiq/evals",
+  "name": "@virtual-assistant/evals",
   "version": "1.0.0",
   "private": true,
   "description": "Eval harness: golden set (≥50 cases incl. AT-01…14), runner against the real engine, report.json + report.html generation, release gates.",
@@ -11,9 +11,9 @@
     "build": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@assistiq/agent-engine": "workspace:*",
-    "@assistiq/contracts": "workspace:*",
-    "@assistiq/mock-apis": "workspace:*"
+    "@virtual-assistant/agent-engine": "workspace:*",
+    "@virtual-assistant/contracts": "workspace:*",
+    "@virtual-assistant/mock-apis": "workspace:*"
   },
   "devDependencies": {
     "tsx": "^4.16.0",

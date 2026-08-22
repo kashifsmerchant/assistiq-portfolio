@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { Download, ListFilter } from 'lucide-react';
-import type { AuditEvent, PolicyDecision } from '@assistiq/contracts';
+import type { AuditEvent, PolicyDecision } from '@virtual-assistant/contracts';
 import { auditBus } from '../../lib/stores';
 import { fmtMs, fmtTime, fmtUsd } from '../../lib/format';
 import { DecisionBadge } from '../ui/badges';
@@ -44,13 +44,13 @@ export function AuditLogExplorer() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `assistiq-audit-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.jsonl`;
+    a.download = `virtual-assistant-audit-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.jsonl`;
     a.click();
     URL.revokeObjectURL(url);
   };
 
   const selectCls =
-    'rounded-aiq-sm border border-navy-500 bg-navy-800 px-2 py-1.5 font-mono text-[11px] text-ink-2 focus:border-teal-500/60 focus:outline-none';
+    'rounded-va-sm border border-navy-500 bg-navy-800 px-2 py-1.5 font-mono text-[11px] text-ink-2 focus:border-teal-500/60 focus:outline-none';
 
   return (
     <section>
@@ -100,14 +100,14 @@ export function AuditLogExplorer() {
           type="button"
           onClick={exportJsonl}
           disabled={events.length === 0}
-          className="ml-auto inline-flex items-center gap-1.5 rounded-aiq-sm border border-teal-500/50 bg-teal-500/10 px-2.5 py-1.5 font-mono text-[11px] font-semibold text-teal-300 transition-colors hover:bg-teal-500/20 disabled:opacity-40"
+          className="ml-auto inline-flex items-center gap-1.5 rounded-va-sm border border-teal-500/50 bg-teal-500/10 px-2.5 py-1.5 font-mono text-[11px] font-semibold text-teal-300 transition-colors hover:bg-teal-500/20 disabled:opacity-40"
         >
           <Download className="h-3.5 w-3.5" />
           Export JSONL
         </button>
       </div>
 
-      <div className="scrollbar-thin mt-3 overflow-x-auto rounded-aiq-md border border-navy-600">
+      <div className="scrollbar-thin mt-3 overflow-x-auto rounded-va-md border border-navy-600">
         <table className="w-full min-w-[880px] font-mono text-[11px]">
           <thead>
             <tr className="border-b border-navy-600 bg-navy-850 text-left text-[10px] uppercase tracking-wider text-ink-3">

@@ -1,5 +1,5 @@
-import { createEngine } from '@assistiq/agent-engine';
-import type { AgentEngine } from '@assistiq/contracts';
+import { createEngine } from '@virtual-assistant/agent-engine';
+import type { AgentEngine } from '@virtual-assistant/contracts';
 
 /**
  * Module-level engine singleton (Plan A2: engine runs client-side; one

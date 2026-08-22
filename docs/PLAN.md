@@ -1,12 +1,16 @@
-# AssistIQ Portfolio — Build Plan
+# Virtual Assistant Portfolio — Build Plan
 
-**Status:** Phase 2 (integration) complete — Phase 3 QA/ship in progress · **Owner:** Kashif Merchant · **Last updated:** 2026-07-14
+**Status:** Phase 3 local QA complete — public repository rename pending GitHub authentication · **Owner:** Kashif Merchant · **Last updated:** 2026-08-21
 
 > Phase-1 note: lanes C/D/E returned clean; lanes A/B/F landed their work but stalled before
 > reporting; a post-barrier alignment agent (G) wired the seams and drove the repo green
 > (76 unit tests, all eval gates, browser smoke incl. kill switch). Integration then formalized
 > P-108/P-109 into contracts, added `?scenario=`/`?tab=` deep links + testids, captured all 20
 > screenshots, and rebuilt deck/PDFs/one-pager with real assets.
+>
+> 2026-08-21 brand migration: the product, platform, package scope, spec IDs, artifact names,
+> metadata, and intended repository slug were renamed end-to-end. Source, PDF text, deck XML,
+> filenames, screenshots, builds, tests, evals, and responsive routes were re-verified.
 
 This plan is re-read between phases. If reality diverges, this file is updated first.
 
@@ -14,8 +18,8 @@ This plan is re-read between phases. If reality diverges, this file is updated f
 
 ## 1. Mission recap
 
-Build a complete, demo-ready portfolio artifact set for **AssistIQ** — an agentic
-"Personal Benefits Concierge" for Health & Benefits members, built on the **Helix Platform**
+Build a complete, demo-ready portfolio artifact set for **Virtual Assistant** — an agentic
+"Personal Benefits Concierge" for Health & Benefits members, built on the **Agentic Platform**
 (AgentCore-style runtime, MCP gateway, policy-as-code governance). Audience: interviewers,
 hiring VPs, prospective clients. Quality bar: projectable in a director/VP interview.
 
@@ -47,19 +51,19 @@ transcribed from the project brief. **No agent may contradict it.**
 
 ## 3. Phases
 
-### Phase 0 — Foundations (me, sequential) — IN PROGRESS
+### Phase 0 — Foundations (me, sequential) — COMPLETE
 - [x] git init, directory skeleton
-- [ ] docs/PLAN.md (this file), docs/DOMAIN.md (canonical §2), docs/DECISIONS.md, CLAUDE.md
-- [ ] Root workspace: package.json, pnpm-workspace.yaml, tsconfig.base.json, .gitignore, CI
-- [ ] `packages/contracts` — frozen type surface (IDs, AuditEvent, A2UI, trace, engine API, policy AST, scenario shape, DISCLAIMER const)
-- [ ] `packages/design-tokens` — tokens.ts, CSS variables (dark+light), Tailwind preset, Mermaid themes (dark+light), pptx palette, PDF stylesheet base
-- [ ] `packages/mock-apis` — synthetic dataset (Penny Alvarez, Marcus Webb, cards, CLM-2214, SPD markdown + chunk IDs) + API skeletons
-- [ ] `packages/agent-engine` — compile-clean stub implementing the engine contract (Agent A replaces internals)
-- [ ] `apps/web` — boot-clean Next skeleton (layout, fonts, tokens, footer disclaimer, placeholder home)
-- [ ] `evals` — golden AT-01…14 cases (frozen), runner stub; `deck` + `scripts` stubs
-- [ ] Spec skeletons (6) with IDs, version/owner/status tables
-- [ ] `pnpm install`, typecheck green, Playwright chromium installed
-- [ ] Commit: `chore: phase 0 — monorepo scaffold, frozen contracts, canonical domain pack`
+- [x] docs/PLAN.md (this file), docs/DOMAIN.md (canonical §2), docs/DECISIONS.md, CLAUDE.md
+- [x] Root workspace: package.json, pnpm-workspace.yaml, tsconfig.base.json, .gitignore, CI
+- [x] `packages/contracts` — frozen type surface (IDs, AuditEvent, A2UI, trace, engine API, policy AST, scenario shape, DISCLAIMER const)
+- [x] `packages/design-tokens` — tokens.ts, CSS variables (dark+light), Tailwind preset, Mermaid themes (dark+light), pptx palette, PDF stylesheet base
+- [x] `packages/mock-apis` — synthetic dataset (Penny Alvarez, Marcus Webb, cards, CLM-2214, SPD markdown + chunk IDs) + API skeletons
+- [x] `packages/agent-engine` — compile-clean stub implementing the engine contract (Agent A replaces internals)
+- [x] `apps/web` — boot-clean Next skeleton (layout, fonts, tokens, footer disclaimer, initial home)
+- [x] `evals` — golden AT-01…14 cases (frozen), runner stub; `deck` + `scripts` stubs
+- [x] Spec skeletons (6) with IDs, version/owner/status tables
+- [x] `pnpm install`, typecheck green, Playwright chromium installed
+- [x] Commit: `chore: phase 0 — monorepo scaffold, frozen contracts, canonical domain pack`
 
 ### Phase 1 — Parallel lanes (Workflow: 6 agents)
 Each agent first reads `CLAUDE.md`, `docs/PLAN.md`, `docs/DOMAIN.md`, `packages/contracts/src/*`, and its spec skeleton(s). Contracts are frozen; proposed changes go to `docs/decisions/agent-<X>.md` (NOT DECISIONS.md — merge conflicts) and the agent works around in the meantime. No git commands. No `pnpm add`.
@@ -70,14 +74,14 @@ Each agent first reads `CLAUDE.md`, `docs/PLAN.md`, `docs/DOMAIN.md`, `packages/
 | B — Web | `apps/web` | Six scenarios play end-to-end in mock mode; trace/governance/evals/journeys/architecture render with seeded data; zero console errors; responsive 1440 + 390; mockup + visual routes exist |
 | C — Diagrams | `docs/diagrams`, `scripts/render-diagrams.sh` | 8 `.mmd` files render clean SVG+PNG in dark+light themes; terminology matches DOMAIN exactly |
 | D — Docs/PDF | `specs/*`, `scripts/build-pdfs.ts`, `docs/pdf` | Six styled PDFs: covers, headers/footers, disclaimer every page, no unresolved cross-refs |
-| E — Deck | `deck/` | `AssistIQ-Portfolio-Review.pptx` compiles; ~20 slides per D6; tagged screenshot placeholders; layout verified by rendering slides to PNG |
+| E — Deck | `deck/` | `Virtual-Assistant-Portfolio-Review.pptx` compiles; ~20 slides per D6; tagged screenshot placeholders; layout verified by rendering slides to PNG |
 | F — Evals & journeys | `evals/`, `docs/visuals`, `scripts/screenshots.ts` | `pnpm eval` exits 0, all gates met, ≥50 golden cases; report.json + HTML; journey visuals + one-pager PDF; screenshots script ready |
 
-### Phase 2 — Integration (me, sequential)
+### Phase 2 — Integration (me, sequential) — COMPLETE
 Wire web↔engine live (replace any stubs) · run all six scenarios in the browser (preview tools) · run `scripts/screenshots.ts` (hero, trace-ALLOW, trace-DENY, kill-switch DENY, governance console, eval dashboard, each mockup) · inject real captures into deck + README + PDFs · rebuild all artifacts · merge `docs/decisions/*` into DECISIONS.md · per-lane commits.
 
-### Phase 3 — QA & ship (me)
-Run the acceptance checklist (§7 of brief; mirrored in this repo as docs/PLAN.md §5) top-to-bottom, fix all, repo-wide greps (PII/TODO/lorem/real-employer terms), CI green, tag v1.0.0, `gh repo create assistiq-portfolio --public … --push`.
+### Phase 3 — QA & ship (me) — LOCAL QA COMPLETE
+Run the acceptance checklist (§7 of brief; mirrored in this repo as docs/PLAN.md §5) top-to-bottom, fix all, repo-wide greps (PII/TODO/lorem/real-employer terms), CI green, tag v1.0.0, `gh repo create virtual-assistant-portfolio --public … --push`.
 
 ## 4. Risks & mitigations
 - **Headless-browser downloads** (Playwright/Puppeteer) are heavy → installed once in Phase 0; agents never install.

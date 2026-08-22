@@ -1,8 +1,8 @@
 {
-  "name": "@assistiq/agent-engine",
+  "name": "@virtual-assistant/agent-engine",
   "version": "1.0.0",
   "private": true,
-  "description": "AssistIQ agent engine: orchestrator, scripted/live providers, policy engine (Cedar semantics), L1–L7 guardrail pipeline, audit bus.",
+  "description": "Virtual Assistant agent engine: orchestrator, scripted/live providers, policy engine (Cedar semantics), L1–L7 guardrail pipeline, audit bus.",
   "type": "module",
   "main": "./src/index.ts",
   "types": "./src/index.ts",
@@ -15,8 +15,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@assistiq/contracts": "workspace:*",
-    "@assistiq/mock-apis": "workspace:*"
+    "@virtual-assistant/contracts": "workspace:*",
+    "@virtual-assistant/mock-apis": "workspace:*"
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "^0.57.0",

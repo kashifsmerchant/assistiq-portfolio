@@ -27,7 +27,7 @@ export default function JourneyS2Visual() {
         />
         <JourneyStrip
           tone="allow"
-          heading="With AssistIQ: report to Apple Pay"
+          heading="With Virtual Assistant: report to Apple Pay"
           duration="5 min"
           steps={[
             { label: 'Min 0', text: '“I lost my card” — ownership verified, ••••4821 vs ••••9077 disambiguated.' },

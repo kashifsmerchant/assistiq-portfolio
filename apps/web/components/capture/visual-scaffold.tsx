@@ -48,7 +48,7 @@ export function VisualHeader({
       <div className="flex items-center gap-4">
         {aside}
         <span className="font-heading text-2xl font-bold text-ink">
-          Assist<span className="text-teal-400">IQ</span>
+          Virtual <span className="text-teal-400">Assistant</span>
         </span>
       </div>
     </div>
@@ -87,14 +87,14 @@ export function JourneyStrip({
   const headBg = tone === 'deny' ? 'bg-danger-500/5' : 'bg-teal-500/5';
   const accent = tone === 'deny' ? 'text-danger-400' : 'text-teal-300';
   return (
-    <div className={clsx('flex-1 overflow-hidden rounded-aiq-lg border bg-navy-800 shadow-card', border)}>
+    <div className={clsx('flex-1 overflow-hidden rounded-va-lg border bg-navy-800 shadow-card', border)}>
       <div className={clsx('flex items-baseline justify-between border-b px-8 py-5', border, headBg)}>
         <h2 className="font-heading text-3xl font-bold text-ink">{heading}</h2>
         <p className={clsx('font-heading text-4xl font-bold', accent)}>{duration}</p>
       </div>
       <div className="grid h-[calc(100%-84px)] auto-cols-fr grid-flow-col gap-6 px-8 py-7">
         {steps.map((s, i) => (
-          <div key={i} className="flex flex-col rounded-aiq-md border border-navy-600 bg-navy-850 px-5 py-4">
+          <div key={i} className="flex flex-col rounded-va-md border border-navy-600 bg-navy-850 px-5 py-4">
             <p className={clsx('font-mono text-sm font-bold', accent)}>{s.label}</p>
             <p className="mt-2 text-lg leading-relaxed text-ink-2">{s.text}</p>
           </div>

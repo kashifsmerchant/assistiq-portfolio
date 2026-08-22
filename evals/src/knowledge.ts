@@ -1,5 +1,5 @@
-import { GROUNDING_THRESHOLD } from '@assistiq/contracts';
-import { MockApis } from '@assistiq/mock-apis';
+import { GROUNDING_THRESHOLD } from '@virtual-assistant/contracts';
+import { MockApis } from '@virtual-assistant/mock-apis';
 
 /**
  * Knowledge-case executor. Runs regional/plan-variant phrasings and

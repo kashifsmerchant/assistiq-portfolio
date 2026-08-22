@@ -14,43 +14,43 @@ export interface ArtifactEntry {
 
 export const ARTIFACTS: ArtifactEntry[] = [
   {
-    file: 'SPEC-AIQ-PRD-001.pdf',
+    file: 'SPEC-VA-PRD-001.pdf',
     title: 'Product Specification',
     kind: 'PDF',
     description: 'North star, pillars, UX principles, scenarios, success metrics.',
   },
   {
-    file: 'SPEC-AIQ-ARCH-001.pdf',
+    file: 'SPEC-VA-ARCH-001.pdf',
     title: 'Architecture Specification',
     kind: 'PDF',
-    description: 'AssistIQ on Helix: four layers, MCP gateway, cognitive loop.',
+    description: 'Virtual Assistant on Agentic Platform: four layers, MCP gateway, cognitive loop.',
   },
   {
-    file: 'SPEC-AIQ-CARD-GR-001.pdf',
+    file: 'SPEC-VA-CARD-GR-001.pdf',
     title: 'Logical Guardrail Requirements',
     kind: 'PDF',
     description: 'The 26 guardrails for card lost/stolen → replacement.',
   },
   {
-    file: 'SPEC-AIQ-CARD-AC-GR-001.pdf',
+    file: 'SPEC-VA-CARD-AC-GR-001.pdf',
     title: 'Platform Enforcement Specification',
     kind: 'PDF',
     description: 'How each guardrail maps to L1–L7 enforcement on the platform.',
   },
   {
-    file: 'RISK-AIQ-001.pdf',
+    file: 'RISK-VA-001.pdf',
     title: 'AI Risk Tier Assessment',
     kind: 'PDF',
     description: 'Risk Tiering 3.0 scoring and the tier-drives-controls register.',
   },
   {
-    file: 'EVAL-AIQ-001.pdf',
+    file: 'EVAL-VA-001.pdf',
     title: 'Evaluation Plan',
     kind: 'PDF',
     description: 'Golden set, release gates, experiment tracking, rollout plan.',
   },
   {
-    file: 'AssistIQ-Portfolio-Review.pptx',
+    file: 'Virtual-Assistant-Portfolio-Review.pptx',
     title: 'Portfolio Review Deck',
     kind: 'PPTX',
     description: '~20 slides: the product, the governance story, the evidence.',
@@ -74,8 +74,8 @@ export interface DiagramEntry {
 
 export const DIAGRAMS: DiagramEntry[] = [
   {
-    name: 'd3-1-helix-ecosystem',
-    title: 'The Helix ecosystem — from skill to served agent',
+    name: 'd3-1-agentic-platform-ecosystem',
+    title: 'The Agentic Platform ecosystem — from skill to served agent',
     caption:
       'Skills are authored and published to the Skill Catalog, agents are composed, guardrailed, evaluated, and governance-gated, then served from the Agent + Model Registry into the runtime.',
     notes: [
@@ -84,10 +84,10 @@ export const DIAGRAMS: DiagramEntry[] = [
     ],
   },
   {
-    name: 'd3-2-assistiq-architecture',
-    title: 'AssistIQ on Helix — four-layer architecture',
+    name: 'd3-2-virtual-assistant-architecture',
+    title: 'Virtual Assistant on Agentic Platform — four-layer architecture',
     caption:
-      'User Interface with A2UI → Orchestration running SENSE → PLAN → ACT → REFLECT → MCP sub-agents & memory → H&B APIs, framed by Helix platform services. Every tool call passes through the gateway.',
+      'User Interface with A2UI → Orchestration running SENSE → PLAN → ACT → REFLECT → MCP sub-agents & memory → H&B APIs, framed by Agentic Platform services. Every tool call passes through the gateway.',
     notes: [
       'A2UI protocol: the agent returns typed UI components, not just text.',
       'Specialist agents (Claims, Account, Payments, Knowledge) each expose their own MCP server.',
@@ -98,7 +98,7 @@ export const DIAGRAMS: DiagramEntry[] = [
     name: 'd3-3-deployment',
     title: 'Deployment topology — every call crosses the gateway',
     caption:
-      'Clients reach the AssistIQ service (agent runtime + memory sidecar); every tool call crosses the MCP Gateway’s identity (L2) and Cedar-style policy (L3) checks before any MCP server or domain API.',
+      'Clients reach the Virtual Assistant service (agent runtime + memory sidecar); every tool call crosses the MCP Gateway’s identity (L2) and Cedar-style policy (L3) checks before any MCP server or domain API.',
     notes: [
       'Identity claims (JWT) become policy principal tags at the gateway (L2).',
       'The H&B APIs are mocked behind MCP-server-shaped adapters in this prototype.',
@@ -130,7 +130,7 @@ export const DIAGRAMS: DiagramEntry[] = [
     caption:
       'A divorce qualifying event triggers a proactive plan and A2UI checklist; every enrollment update requires an explicit P-107 confirmation, and REFLECT writes memory at the end.',
     notes: [
-      'Start in context: AssistIQ opens the conversation with the plan already built.',
+      'Start in context: Virtual Assistant opens the conversation with the plan already built.',
       'REFLECT writes agentic memory: preferences, episodic, semantic.',
     ],
   },
@@ -146,7 +146,7 @@ export const DIAGRAMS: DiagramEntry[] = [
   },
   {
     name: 'd3-8-agent-lifecycle',
-    title: 'Agent lifecycle on Helix — dev to operated-at-scale',
+    title: 'Agent lifecycle on Agentic Platform — dev to operated-at-scale',
     caption:
       'Create repo → add artifacts → local dev/test → promote through dev and stage → eval → Model Governance gate → prod → operate at scale, with loop-backs for gate failures and re-assessment triggers.',
     notes: [

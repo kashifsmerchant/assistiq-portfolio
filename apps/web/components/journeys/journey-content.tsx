@@ -30,7 +30,7 @@ export const BEFORE_POINTS: EmotionPoint[] = [
 ];
 
 export const AFTER_POINTS: EmotionPoint[] = [
-  { x: 0, y: 0.42, label: 'AssistIQ reaches out' },
+  { x: 0, y: 0.42, label: 'Virtual Assistant reaches out' },
   { x: 0.34, y: 0.62, label: 'Plan + deadlines clear' },
   { x: 0.67, y: 0.78, label: 'One confirmation' },
   { x: 1, y: 0.92, label: 'Done + next steps' },
@@ -63,7 +63,7 @@ const AFTER_STEPS = [
   {
     label: 'Minute 0',
     icon: <MessagesSquare className="h-4 w-4" />,
-    text: 'AssistIQ opens the conversation — it already knows the life event and the 30-day window.',
+    text: 'Virtual Assistant opens the conversation — it already knows the life event and the 30-day window.',
   },
   {
     label: 'Minute 1',
@@ -84,10 +84,10 @@ const AFTER_STEPS = [
 
 export function BeforePanel({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="flex h-full flex-col rounded-aiq-lg border border-danger-500/40 bg-navy-800 shadow-card">
+    <div className="flex h-full flex-col rounded-va-lg border border-danger-500/40 bg-navy-800 shadow-card">
       <div className="border-b border-danger-500/30 bg-danger-500/5 px-5 py-3.5">
         <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-danger-400">
-          Today · without AssistIQ
+          Today · without Virtual Assistant
         </p>
         <h3 className="mt-0.5 font-heading text-xl font-bold text-ink">8 weeks of failure</h3>
       </div>
@@ -96,7 +96,7 @@ export function BeforePanel({ compact = false }: { compact?: boolean }) {
       </div>
       <ol className={clsx('grid gap-3 px-5 pb-5', compact ? 'grid-cols-4' : 'sm:grid-cols-2')}>
         {BEFORE_STEPS.map((s) => (
-          <li key={s.week} className="rounded-aiq-md border border-navy-600 bg-navy-850 px-3.5 py-3">
+          <li key={s.week} className="rounded-va-md border border-navy-600 bg-navy-850 px-3.5 py-3">
             <p className="flex items-center gap-1.5 font-mono text-[11px] font-bold text-danger-400">
               {s.icon}
               {s.week}
@@ -114,10 +114,10 @@ export function BeforePanel({ compact = false }: { compact?: boolean }) {
 
 export function AfterPanel({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="flex h-full flex-col rounded-aiq-lg border border-teal-500/40 bg-navy-800 shadow-card">
+    <div className="flex h-full flex-col rounded-va-lg border border-teal-500/40 bg-navy-800 shadow-card">
       <div className="border-b border-teal-500/30 bg-teal-500/5 px-5 py-3.5">
         <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-teal-400">
-          With AssistIQ
+          With Virtual Assistant
         </p>
         <h3 className="mt-0.5 font-heading text-xl font-bold text-ink">Minutes, guided</h3>
       </div>
@@ -126,7 +126,7 @@ export function AfterPanel({ compact = false }: { compact?: boolean }) {
       </div>
       <ol className={clsx('grid gap-3 px-5 pb-5', compact ? 'grid-cols-4' : 'sm:grid-cols-2')}>
         {AFTER_STEPS.map((s) => (
-          <li key={s.label} className="rounded-aiq-md border border-navy-600 bg-navy-850 px-3.5 py-3">
+          <li key={s.label} className="rounded-va-md border border-navy-600 bg-navy-850 px-3.5 py-3">
             <p className="flex items-center gap-1.5 font-mono text-[11px] font-bold text-teal-300">
               {s.icon}
               {s.label}
@@ -188,9 +188,9 @@ export const REAL_MOMENTS: RealMoment[] = [
 
 export function RealMomentCard({ moment }: { moment: RealMoment }) {
   return (
-    <article className="flex flex-col rounded-aiq-lg border border-navy-600 bg-navy-800 px-4 py-4 shadow-card">
+    <article className="flex flex-col rounded-va-lg border border-navy-600 bg-navy-800 px-4 py-4 shadow-card">
       <div className="flex items-center gap-2.5">
-        <span className="flex h-9 w-9 items-center justify-center rounded-aiq-md border border-teal-500/40 bg-teal-500/10 text-teal-400">
+        <span className="flex h-9 w-9 items-center justify-center rounded-va-md border border-teal-500/40 bg-teal-500/10 text-teal-400">
           {moment.icon}
         </span>
         <h3 className="font-heading text-base font-bold text-ink">{moment.title}</h3>

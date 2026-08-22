@@ -10,12 +10,12 @@ import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/jetbrains-mono/700.css';
 import './globals.css';
-import { PRODUCT_NAME } from '@assistiq/contracts';
+import { PRODUCT_NAME } from '@virtual-assistant/contracts';
 
 export const metadata: Metadata = {
   title: `${PRODUCT_NAME} — Personal Benefits Concierge`,
   description:
-    'Agentic benefits concierge on the Helix platform — working prototype with a live governance x-ray, policy-as-code console, and eval dashboard. Portfolio case study by Kashif Merchant.',
+    'Agentic benefits concierge on the Agentic Platform — working prototype with a live governance x-ray, policy-as-code console, and eval dashboard. Portfolio case study by Kashif Merchant.',
 };
 
 /**

@@ -1,4 +1,4 @@
-/* AssistIQ PDF base stylesheet — light theme, consumed by scripts/build-pdfs.ts.
+/* Virtual Assistant PDF base stylesheet — light theme, consumed by scripts/build-pdfs.ts.
    Agent D may extend (covers, TOC) but core tokens live here. */
 
 @page {

@@ -1,4 +1,4 @@
-import { AT_TEST_IDS, type EvalReport } from '@assistiq/contracts';
+import { AT_TEST_IDS, type EvalReport } from '@virtual-assistant/contracts';
 
 /**
  * Structural validator for evals/report.json — asserts the EXACT EvalReport

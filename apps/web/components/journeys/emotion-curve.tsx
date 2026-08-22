@@ -11,7 +11,7 @@ export interface EmotionPoint {
 /**
  * Annotated emotion curve (SVG). Smooth cubic path through the points with
  * dot + label annotations. Tone: 'deny' (the failing journey) or 'allow'
- * (the AssistIQ journey) — token semantic colors via Tailwind classes.
+ * (the Virtual Assistant journey) — token semantic colors via Tailwind classes.
  */
 export function EmotionCurve({
   points,

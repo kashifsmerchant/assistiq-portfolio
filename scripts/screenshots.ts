@@ -1,5 +1,5 @@
 /**
- * AssistIQ screenshot capture set (Agent F).
+ * Virtual Assistant screenshot capture set (Agent F).
  *
  * Drives the running web app (default http://localhost:3000, override with
  * --base-url) with Playwright and captures:

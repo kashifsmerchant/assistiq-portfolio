@@ -23,11 +23,11 @@ export function StatVisual({
   return (
     <VisualRoot width={1600} height={900} className="items-center justify-center text-center">
       <div className="flex items-center gap-3">
-        <span className="flex h-14 w-14 items-center justify-center rounded-aiq-md border border-teal-500/40 bg-teal-500/10 text-teal-400">
+        <span className="flex h-14 w-14 items-center justify-center rounded-va-md border border-teal-500/40 bg-teal-500/10 text-teal-400">
           {icon}
         </span>
         <span className="font-heading text-3xl font-bold text-ink">
-          Assist<span className="text-teal-400">IQ</span>
+          Virtual <span className="text-teal-400">Assistant</span>
         </span>
       </div>
       <p className="mt-8 font-mono text-base uppercase tracking-[0.35em] text-ink-3">{kicker}</p>

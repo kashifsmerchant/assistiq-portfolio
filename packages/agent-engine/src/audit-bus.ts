@@ -1,4 +1,4 @@
-import type { AuditBus, AuditEvent } from '@assistiq/contracts';
+import type { AuditBus, AuditEvent } from '@virtual-assistant/contracts';
 
 /**
  * In-memory audit bus. The web app subscribes for live governance views;

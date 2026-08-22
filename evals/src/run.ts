@@ -1,5 +1,5 @@
 /**
- * AssistIQ eval runner (Agent F).
+ * Virtual Assistant eval runner (Agent F).
  *
  * Executes the ≥50-case golden set (frozen AT-01…14 + EX-01…49):
  *   - policy/guardrail cases via the engine testkit (runAtCase),
@@ -25,7 +25,7 @@ import {
   type EvalCaseResult,
   type EvalCategoryScore,
   type EvalReport,
-} from '@assistiq/contracts';
+} from '@virtual-assistant/contracts';
 import { loadGoldenSet } from './load-golden';
 import { judgeTone } from './judge';
 import { isGrounded, runKnowledgeQuery } from './knowledge';

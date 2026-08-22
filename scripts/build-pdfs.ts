@@ -1,5 +1,5 @@
 /**
- * AssistIQ spec → PDF pipeline (Agent D, deliverable D5).
+ * Virtual Assistant spec → PDF pipeline (Agent D, deliverable D5).
  *
  * specs/*.md → marked → HTML wrapped in a branded template:
  *   - inlines packages/design-tokens/pdf/base.css (token stylesheet)
@@ -20,7 +20,7 @@ import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { marked } from 'marked';
 import puppeteer from 'puppeteer';
-// Root scripts are not a workspace package, so the `@assistiq/contracts`
+// Root scripts are not a workspace package, so the `@virtual-assistant/contracts`
 // alias does not resolve here; import the frozen source directly (D-D01).
 import { DISCLAIMER } from '../packages/contracts/src/meta';
 import {
@@ -39,12 +39,12 @@ const BASE_CSS = readFileSync(join(ROOT, 'packages', 'design-tokens', 'pdf', 'ba
 
 /** Print order for the six specs; anything else appends alphabetically. */
 const DOC_ORDER = [
-  'SPEC-AIQ-PRD-001',
-  'SPEC-AIQ-ARCH-001',
-  'SPEC-AIQ-CARD-GR-001',
-  'SPEC-AIQ-CARD-AC-GR-001',
-  'EVAL-AIQ-001',
-  'RISK-AIQ-001',
+  'SPEC-VA-PRD-001',
+  'SPEC-VA-ARCH-001',
+  'SPEC-VA-CARD-GR-001',
+  'SPEC-VA-CARD-AC-GR-001',
+  'EVAL-VA-001',
+  'RISK-VA-001',
 ];
 
 // ---------------------------------------------------------------------------
@@ -98,7 +98,7 @@ function validateCrossRefs(name: string, md: string): string[] {
       if (!known.has(id)) problems.push(`${name}: unresolved ${kind} reference "${id}"`);
     }
   };
-  check(/\b(?:SPEC|EVAL|RISK)-AIQ-[A-Z-]*\d{3}\b/g, KNOWN_SPEC_IDS, 'spec');
+  check(/\b(?:SPEC|EVAL|RISK)-VA-[A-Z-]*\d{3}\b/g, KNOWN_SPEC_IDS, 'spec');
   check(/\bP-\d{3}\b/g, KNOWN_POLICY_IDS, 'policy');
   check(/\bGR-CARD-\d{3}\b/g, KNOWN_GUARDRAIL_IDS, 'guardrail');
   check(/\bAT-\d{2}\b/g, KNOWN_AT_IDS, 'AT test');
@@ -212,7 +212,7 @@ html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   font-weight: 700;
   letter-spacing: 0.02em;
 }
-.cover-brand .brand-iq { color: #2DD4BF; }
+.cover-brand .brand-va { color: #2DD4BF; }
 .cover-brand .brand-platform {
   color: #94A3B8;
   font-weight: 500;
@@ -322,7 +322,7 @@ function coverHtml(meta: DocMeta): string {
     .map(([k, v]) => `<tr><td>${escapeHtml(k)}</td><td>${escapeHtml(v)}</td></tr>`)
     .join('');
   return `<section class="cover">
-  <div class="cover-brand">Assist<span class="brand-iq">IQ</span><span class="brand-platform">on the Helix platform</span></div>
+  <div class="cover-brand">Virtual <span class="brand-va">Assistant</span><span class="brand-platform">on Agentic Platform</span></div>
   <div class="cover-mid">
     <div class="cover-id">${escapeHtml(meta.specId)}</div>
     <h1 class="cover-title">${escapeHtml(meta.title)}</h1>

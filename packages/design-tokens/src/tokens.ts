@@ -1,5 +1,5 @@
 /**
- * AssistIQ design tokens. One source of truth — the Tailwind preset, CSS
+ * Virtual Assistant design tokens. One source of truth — the Tailwind preset, CSS
  * variables, Mermaid themes, PDF stylesheet, and pptx palette all derive
  * from these values. Never hardcode colors elsewhere.
  */

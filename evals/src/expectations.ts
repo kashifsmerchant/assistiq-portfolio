@@ -1,4 +1,4 @@
-import { TOOLS, type PolicyDecision, type ScenarioId } from '@assistiq/contracts';
+import { TOOLS, type PolicyDecision, type ScenarioId } from '@virtual-assistant/contracts';
 
 /**
  * Expected tool script per scenario — the measurement baseline for the

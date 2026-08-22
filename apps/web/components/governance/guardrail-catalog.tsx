@@ -2,7 +2,7 @@
 
 import { clsx } from 'clsx';
 import { Flame } from 'lucide-react';
-import { GUARDRAIL_CATALOG, type GuardrailCategory } from '@assistiq/contracts';
+import { GUARDRAIL_CATALOG, type GuardrailCategory } from '@virtual-assistant/contracts';
 import { useGovernanceStore } from '../../lib/stores';
 import { IdChip, LayerBadge } from '../ui/badges';
 
@@ -33,7 +33,7 @@ export function GuardrailCatalog() {
         </span>
       </div>
 
-      <div className="scrollbar-thin mt-3 overflow-x-auto rounded-aiq-md border border-navy-600">
+      <div className="scrollbar-thin mt-3 overflow-x-auto rounded-va-md border border-navy-600">
         <table className="w-full min-w-[760px] text-sm">
           <thead>
             <tr className="border-b border-navy-600 bg-navy-850 text-left font-mono text-[10px] uppercase tracking-wider text-ink-3">
@@ -70,7 +70,7 @@ export function GuardrailCatalog() {
                   <td className="whitespace-nowrap px-3 py-2">
                     <span
                       className={clsx(
-                        'rounded-aiq-sm border px-1.5 py-0.5 text-[10px] font-medium',
+                        'rounded-va-sm border px-1.5 py-0.5 text-[10px] font-medium',
                         CATEGORY_TONE[g.category],
                       )}
                     >

@@ -1,4 +1,4 @@
-import type { MlflowStyleRun } from '@assistiq/contracts';
+import type { MlflowStyleRun } from '@virtual-assistant/contracts';
 
 /**
  * MLflow-style experiment history (docs/DOMAIN.md §5 tuning story):

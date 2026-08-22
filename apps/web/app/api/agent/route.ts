@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
-import { LIVE_MODEL_ID } from '@assistiq/contracts';
-import type { LLMProvider, ProviderTurnContext } from '@assistiq/contracts';
+import { LIVE_MODEL_ID } from '@virtual-assistant/contracts';
+import type { LLMProvider, ProviderTurnContext } from '@virtual-assistant/contracts';
 
 /**
  * Optional live mode (Plan A3 / D-004): the Anthropic key stays server-side;
@@ -15,7 +15,7 @@ import type { LLMProvider, ProviderTurnContext } from '@assistiq/contracts';
 export const dynamic = 'force-dynamic';
 
 async function resolveProviderFactory(): Promise<((model: string) => LLMProvider) | null> {
-  const mod: Record<string, unknown> = await import('@assistiq/agent-engine');
+  const mod: Record<string, unknown> = await import('@virtual-assistant/agent-engine');
   const factory = mod['createAnthropicProvider'];
   return typeof factory === 'function' ? (factory as (model: string) => LLMProvider) : null;
 }

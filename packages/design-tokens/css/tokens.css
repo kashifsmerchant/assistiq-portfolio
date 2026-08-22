@@ -1,85 +1,85 @@
-/* AssistIQ design tokens — CSS custom properties.
+/* Virtual Assistant design tokens — CSS custom properties.
    Dark (default) drives the app; [data-theme="light"] drives PDFs & light diagrams. */
 
 :root {
   /* surfaces */
-  --aiq-bg: #0a1628;
-  --aiq-bg-deep: #060d18;
-  --aiq-bg-raised: #102138;
-  --aiq-bg-overlay: #16294a;
-  --aiq-border: #1e3355;
-  --aiq-border-strong: #2a4370;
+  --va-bg: #0a1628;
+  --va-bg-deep: #060d18;
+  --va-bg-raised: #102138;
+  --va-bg-overlay: #16294a;
+  --va-border: #1e3355;
+  --va-border-strong: #2a4370;
 
   /* text */
-  --aiq-text: #f1f5f9;
-  --aiq-text-2: #94a3b8;
-  --aiq-text-3: #64748b;
-  --aiq-text-4: #475569;
+  --va-text: #f1f5f9;
+  --va-text-2: #94a3b8;
+  --va-text-3: #64748b;
+  --va-text-4: #475569;
 
   /* brand */
-  --aiq-teal: #14b8a6;
-  --aiq-teal-bright: #2dd4bf;
-  --aiq-teal-soft: rgba(20, 184, 166, 0.12);
-  --aiq-amber: #f59e0b;
-  --aiq-amber-bright: #fbbf24;
-  --aiq-amber-soft: rgba(245, 158, 11, 0.12);
-  --aiq-red: #ef4444;
-  --aiq-red-bright: #f87171;
-  --aiq-red-soft: rgba(239, 68, 68, 0.12);
+  --va-teal: #14b8a6;
+  --va-teal-bright: #2dd4bf;
+  --va-teal-soft: rgba(20, 184, 166, 0.12);
+  --va-amber: #f59e0b;
+  --va-amber-bright: #fbbf24;
+  --va-amber-soft: rgba(245, 158, 11, 0.12);
+  --va-red: #ef4444;
+  --va-red-bright: #f87171;
+  --va-red-soft: rgba(239, 68, 68, 0.12);
 
   /* governance semantics */
-  --aiq-allow: #2dd4bf;
-  --aiq-deny: #f87171;
-  --aiq-block: #fbbf24;
-  --aiq-log-only: #94a3b8;
-  --aiq-passed: #475569;
+  --va-allow: #2dd4bf;
+  --va-deny: #f87171;
+  --va-block: #fbbf24;
+  --va-log-only: #94a3b8;
+  --va-passed: #475569;
 
   /* type */
-  --aiq-font-heading: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-  --aiq-font-body: 'Inter', system-ui, -apple-system, sans-serif;
-  --aiq-font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+  --va-font-heading: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --va-font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --va-font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
 
   /* shape */
-  --aiq-radius-sm: 6px;
-  --aiq-radius-md: 10px;
-  --aiq-radius-lg: 16px;
+  --va-radius-sm: 6px;
+  --va-radius-md: 10px;
+  --va-radius-lg: 16px;
 
   /* elevation */
-  --aiq-shadow-card: 0 1px 2px rgba(3, 8, 18, 0.5), 0 8px 24px rgba(3, 8, 18, 0.35);
-  --aiq-shadow-overlay: 0 12px 48px rgba(3, 8, 18, 0.6);
-  --aiq-glow-teal: 0 0 0 1px rgba(20, 184, 166, 0.35), 0 0 24px rgba(20, 184, 166, 0.15);
-  --aiq-glow-deny: 0 0 0 1px rgba(239, 68, 68, 0.35), 0 0 24px rgba(239, 68, 68, 0.12);
+  --va-shadow-card: 0 1px 2px rgba(3, 8, 18, 0.5), 0 8px 24px rgba(3, 8, 18, 0.35);
+  --va-shadow-overlay: 0 12px 48px rgba(3, 8, 18, 0.6);
+  --va-glow-teal: 0 0 0 1px rgba(20, 184, 166, 0.35), 0 0 24px rgba(20, 184, 166, 0.15);
+  --va-glow-deny: 0 0 0 1px rgba(239, 68, 68, 0.35), 0 0 24px rgba(239, 68, 68, 0.12);
 }
 
 [data-theme='light'] {
-  --aiq-bg: #ffffff;
-  --aiq-bg-deep: #f5f7fa;
-  --aiq-bg-raised: #f5f7fa;
-  --aiq-bg-overlay: #eef2f7;
-  --aiq-border: #d8dee9;
-  --aiq-border-strong: #b9c4d4;
+  --va-bg: #ffffff;
+  --va-bg-deep: #f5f7fa;
+  --va-bg-raised: #f5f7fa;
+  --va-bg-overlay: #eef2f7;
+  --va-border: #d8dee9;
+  --va-border-strong: #b9c4d4;
 
-  --aiq-text: #0a1628;
-  --aiq-text-2: #334155;
-  --aiq-text-3: #64748b;
-  --aiq-text-4: #94a3b8;
+  --va-text: #0a1628;
+  --va-text-2: #334155;
+  --va-text-3: #64748b;
+  --va-text-4: #94a3b8;
 
-  --aiq-teal: #0d9488;
-  --aiq-teal-bright: #14b8a6;
-  --aiq-teal-soft: rgba(13, 148, 136, 0.1);
-  --aiq-amber: #d97706;
-  --aiq-amber-bright: #f59e0b;
-  --aiq-amber-soft: rgba(217, 119, 6, 0.1);
-  --aiq-red: #dc2626;
-  --aiq-red-bright: #ef4444;
-  --aiq-red-soft: rgba(220, 38, 38, 0.08);
+  --va-teal: #0d9488;
+  --va-teal-bright: #14b8a6;
+  --va-teal-soft: rgba(13, 148, 136, 0.1);
+  --va-amber: #d97706;
+  --va-amber-bright: #f59e0b;
+  --va-amber-soft: rgba(217, 119, 6, 0.1);
+  --va-red: #dc2626;
+  --va-red-bright: #ef4444;
+  --va-red-soft: rgba(220, 38, 38, 0.08);
 
-  --aiq-allow: #0d9488;
-  --aiq-deny: #dc2626;
-  --aiq-block: #d97706;
-  --aiq-log-only: #64748b;
-  --aiq-passed: #94a3b8;
+  --va-allow: #0d9488;
+  --va-deny: #dc2626;
+  --va-block: #d97706;
+  --va-log-only: #64748b;
+  --va-passed: #94a3b8;
 
-  --aiq-shadow-card: 0 1px 2px rgba(10, 22, 40, 0.06), 0 8px 24px rgba(10, 22, 40, 0.08);
-  --aiq-shadow-overlay: 0 12px 48px rgba(10, 22, 40, 0.16);
+  --va-shadow-card: 0 1px 2px rgba(10, 22, 40, 0.06), 0 8px 24px rgba(10, 22, 40, 0.08);
+  --va-shadow-overlay: 0 12px 48px rgba(10, 22, 40, 0.16);
 }

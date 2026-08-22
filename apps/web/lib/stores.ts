@@ -6,8 +6,8 @@ import type {
   ScenarioId,
   TraceTurn,
   UserTurnInput,
-} from '@assistiq/contracts';
-import { globalAuditBus } from '@assistiq/agent-engine';
+} from '@virtual-assistant/contracts';
+import { globalAuditBus } from '@virtual-assistant/agent-engine';
 import { engine } from './engine';
 
 /**
@@ -17,7 +17,7 @@ import { engine } from './engine';
  * and fired-counts live in memory alongside the audit bus.
  */
 
-const KILL_SWITCH_KEY = 'assistiq.killSwitch';
+const KILL_SWITCH_KEY = 'virtual-assistant.killSwitch';
 
 const readPersistedKillSwitch = (): boolean => {
   if (typeof window === 'undefined') return false;

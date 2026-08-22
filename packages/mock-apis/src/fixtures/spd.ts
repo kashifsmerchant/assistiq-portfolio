@@ -26,7 +26,7 @@ export const SPD_CHUNKS: SpdChunk[] = [
   {
     id: 'SPD-02',
     sectionTitle: '1. About this document',
-    text: 'Questions about your benefits may be directed to the Benefits Service Center at 1-877-555-0110, weekdays 7 a.m.–7 p.m. Central Time, or through the AssistIQ digital concierge available in the member portal and mobile app.',
+    text: 'Questions about your benefits may be directed to the Benefits Service Center at 1-877-555-0110, weekdays 7 a.m.–7 p.m. Central Time, or through the Virtual Assistant digital concierge available in the member portal and mobile app.',
   },
   {
     id: 'SPD-03',
@@ -91,7 +91,7 @@ export const SPD_CHUNKS: SpdChunk[] = [
   {
     id: 'SPD-15',
     sectionTitle: '8. Benefits debit card',
-    text: 'If your card is lost or stolen, report it immediately through AssistIQ or the Benefits Service Center at 1-877-555-0110. Upon a confirmed report the card is deactivated in real time, a replacement is issued within 5–7 business days by mail, and a digital card is provisioned to Apple Pay or Google Wallet, typically usable within minutes. You are not liable for eligible-expense transactions made after the time of report.',
+    text: 'If your card is lost or stolen, report it immediately through Virtual Assistant or the Benefits Service Center at 1-877-555-0110. Upon a confirmed report the card is deactivated in real time, a replacement is issued within 5–7 business days by mail, and a digital card is provisioned to Apple Pay or Google Wallet, typically usable within minutes. You are not liable for eligible-expense transactions made after the time of report.',
   },
   {
     id: 'SPD-16',
@@ -121,14 +121,14 @@ export const SPD_CHUNKS: SpdChunk[] = [
   {
     id: 'SPD-21',
     sectionTitle: '12. Contact',
-    text: 'Benefits Service Center: 1-877-555-0110, weekdays 7 a.m.–7 p.m. CT. Mail: Evergreen Plan Administrator, P.O. Box 55210, Fort Worth, TX 76155. For urgent card issues outside business hours, the AssistIQ digital concierge is available 24/7 in the member portal and mobile app.',
+    text: 'Benefits Service Center: 1-877-555-0110, weekdays 7 a.m.–7 p.m. CT. Mail: Evergreen Plan Administrator, P.O. Box 55210, Fort Worth, TX 76155. For urgent card issues outside business hours, the Virtual Assistant digital concierge is available 24/7 in the member portal and mobile app.',
   },
 ];
 
 /** Assembled markdown document (for /architecture display and the PDF appendix). */
 export const SPD_MARKDOWN: string = [
   `# ${SPD_META.planName} — Summary Plan Description (${SPD_META.planYear})`,
-  `*${SPD_META.sponsor} · Document ${SPD_META.documentId} · Synthetic document authored for the AssistIQ portfolio prototype.*`,
+  `*${SPD_META.sponsor} · Document ${SPD_META.documentId} · Synthetic document authored for the Virtual Assistant portfolio prototype.*`,
   ...Object.values(
     SPD_CHUNKS.reduce<Record<string, string[]>>((acc, chunk) => {
       (acc[chunk.sectionTitle] ??= [`\n## ${chunk.sectionTitle}`]).push(

@@ -5,7 +5,7 @@ import {
   validateAuditEvent,
   type AgentTurnResult,
   type ScenarioId,
-} from '@assistiq/contracts';
+} from '@virtual-assistant/contracts';
 import { createEngine, globalAuditBus } from '../src';
 
 /**

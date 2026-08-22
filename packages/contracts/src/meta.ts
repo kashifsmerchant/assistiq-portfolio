@@ -2,8 +2,8 @@
  * Canonical product strings & constants. FROZEN — see docs/DOMAIN.md.
  */
 
-export const PRODUCT_NAME = 'AssistIQ';
-export const PLATFORM_NAME = 'Helix';
+export const PRODUCT_NAME = 'Virtual Assistant';
+export const PLATFORM_NAME = 'Agentic Platform';
 
 export const DISCLAIMER =
   'Portfolio demonstration by Kashif Merchant — independent prototype with synthetic data. ' +
@@ -18,7 +18,7 @@ export const NORTH_STAR =
   'that anticipates needs, guides the next action, and resolves issues end-to-end.';
 
 export const TAGLINE =
-  "Benefits should never add to someone's worst day. AssistIQ makes sure they don't.";
+  "Benefits should never add to someone's worst day. Virtual Assistant makes sure they don't.";
 
 export const PILLARS = [
   { name: 'Clarity', description: 'Members understand what happened and what to do next' },

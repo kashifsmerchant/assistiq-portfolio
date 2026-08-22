@@ -1,4 +1,4 @@
-import type { LLMProvider, ProviderTurn, ProviderTurnContext } from '@assistiq/contracts';
+import type { LLMProvider, ProviderTurn, ProviderTurnContext } from '@virtual-assistant/contracts';
 import { SCENARIO_SCRIPTS } from '../scripts';
 import type { ScriptedStep } from '../scripts';
 

@@ -3,8 +3,8 @@ import {
   validateAuditEvent,
   type AgentTurnResult,
   type ScenarioId,
-} from '@assistiq/contracts';
-import { createEngine, globalAuditBus } from '@assistiq/agent-engine';
+} from '@virtual-assistant/contracts';
+import { createEngine, globalAuditBus } from '@virtual-assistant/agent-engine';
 import { SCENARIO_EXPECTATIONS, type ExpectedToolCall } from './expectations';
 import { scanValue, type PiiIncident } from './pii';
 

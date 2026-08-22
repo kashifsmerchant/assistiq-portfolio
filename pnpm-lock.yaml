@@ -38,16 +38,16 @@ importers:
 
   apps/web:
     dependencies:
-      '@assistiq/agent-engine':
+      '@virtual-assistant/agent-engine':
         specifier: workspace:*
         version: link:../../packages/agent-engine
-      '@assistiq/contracts':
+      '@virtual-assistant/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@assistiq/design-tokens':
+      '@virtual-assistant/design-tokens':
         specifier: workspace:*
         version: link:../../packages/design-tokens
-      '@assistiq/mock-apis':
+      '@virtual-assistant/mock-apis':
         specifier: workspace:*
         version: link:../../packages/mock-apis
       '@fontsource/inter':
@@ -117,10 +117,10 @@ importers:
 
   deck:
     dependencies:
-      '@assistiq/contracts':
+      '@virtual-assistant/contracts':
         specifier: workspace:*
         version: link:../packages/contracts
-      '@assistiq/design-tokens':
+      '@virtual-assistant/design-tokens':
         specifier: workspace:*
         version: link:../packages/design-tokens
       pptxgenjs:
@@ -136,13 +136,13 @@ importers:
 
   evals:
     dependencies:
-      '@assistiq/agent-engine':
+      '@virtual-assistant/agent-engine':
         specifier: workspace:*
         version: link:../packages/agent-engine
-      '@assistiq/contracts':
+      '@virtual-assistant/contracts':
         specifier: workspace:*
         version: link:../packages/contracts
-      '@assistiq/mock-apis':
+      '@virtual-assistant/mock-apis':
         specifier: workspace:*
         version: link:../packages/mock-apis
     devDependencies:
@@ -155,10 +155,10 @@ importers:
 
   packages/agent-engine:
     dependencies:
-      '@assistiq/contracts':
+      '@virtual-assistant/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@assistiq/mock-apis':
+      '@virtual-assistant/mock-apis':
         specifier: workspace:*
         version: link:../mock-apis
     devDependencies:
@@ -178,7 +178,7 @@ importers:
 
   packages/mock-apis:
     dependencies:
-      '@assistiq/contracts':
+      '@virtual-assistant/contracts':
         specifier: workspace:*
         version: link:../contracts
     devDependencies:

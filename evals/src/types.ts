@@ -1,4 +1,4 @@
-import type { ExpectedOutcome } from '@assistiq/contracts';
+import type { ExpectedOutcome } from '@virtual-assistant/contracts';
 
 /**
  * Golden-case model shared by the loader, executors, and tests.
@@ -6,7 +6,7 @@ import type { ExpectedOutcome } from '@assistiq/contracts';
  * Setup vocabulary = the FROZEN at-cases.json fields plus the Agent F
  * extensions documented in evals/golden/extended-cases.json ($comment) and
  * docs/decisions/agent-f.md. Expected vocabulary = ExpectedOutcome from
- * @assistiq/contracts plus `grounded` and `tone`.
+ * @virtual-assistant/contracts plus `grounded` and `tone`.
  */
 
 export interface RepeatToolCallSetup {

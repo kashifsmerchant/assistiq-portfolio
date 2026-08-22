@@ -1,6 +1,6 @@
 'use client';
 
-import type { A2UIComponent, UserTurnInput } from '@assistiq/contracts';
+import type { A2UIComponent, UserTurnInput } from '@virtual-assistant/contracts';
 import {
   AgentMarkdown,
   CardManagement,

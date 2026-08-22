@@ -10,7 +10,7 @@ export default function StatClaimVisual() {
       title="From cryptic denial to filed appeal"
       before="days"
       after="90 sec"
-      detail="AssistIQ explains the denial reason in plain language, requests the missing itemized receipt, and submits the appeal — in one conversation."
+      detail="Virtual Assistant explains the denial reason in plain language, requests the missing itemized receipt, and submits the appeal — in one conversation."
       icon={<FileQuestion className="h-7 w-7" />}
     />
   );

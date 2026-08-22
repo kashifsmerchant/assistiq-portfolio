@@ -1,4 +1,4 @@
-# AssistIQ — the 5-minute walkthrough
+# Virtual Assistant — the 5-minute walkthrough
 
 A talk track for a director/VP interview. One browser window, `pnpm dev`, nothing else. Times are cumulative; the whole thing lands in five minutes with ~30 seconds of slack.
 
@@ -6,7 +6,7 @@ A talk track for a director/VP interview. One browser window, `pnpm dev`, nothin
 
 ### 0:00 — Landing page (`/`)
 
-> "Benefits support has a trust problem. Sixty-day deadlines that people miss, sixty-eight percent of members who *could* self-serve if the UX let them, and a $422 average FSA forfeiture when they get confused. I built AssistIQ to attack that — and I built it governance-first, because in health and benefits, **trust is the product**."
+> "Benefits support has a trust problem. Sixty-day deadlines that people miss, sixty-eight percent of members who *could* self-serve if the UX let them, and a $422 average FSA forfeiture when they get confused. I built Virtual Assistant to attack that — and I built it governance-first, because in health and benefits, **trust is the product**."
 
 Scroll once through the stat band. Don't linger — the demo is the argument.
 

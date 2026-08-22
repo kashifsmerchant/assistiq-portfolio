@@ -1,5 +1,5 @@
 /**
- * AssistIQ portfolio review deck — full 20-slide pptxgenjs build (D6).
+ * Virtual Assistant portfolio review deck — full 20-slide pptxgenjs build (D6).
  *
  * - 16:9 (13.333 × 7.5 in), navy design-token theme, Space Grotesk / Inter /
  *   JetBrains Mono font faces (render when installed, fall back gracefully).
@@ -36,8 +36,8 @@ import {
   SUPPORT_LINE,
   TAGLINE,
   TIER_CONTROLS,
-} from '@assistiq/contracts';
-import { fontNames, pptxPalette as P } from '@assistiq/design-tokens';
+} from '@virtual-assistant/contracts';
+import { fontNames, pptxPalette as P } from '@virtual-assistant/design-tokens';
 
 // ---------------------------------------------------------------------------
 // Paths & manifest
@@ -47,7 +47,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(here, '..', '..');
 const outDir = join(here, '..', 'dist');
 /** Overridable for QA fixtures only; Phase 2 uses the default docs/screenshots. */
-const screenshotsDir = process.env.ASSISTIQ_SCREENSHOTS_DIR ?? join(repoRoot, 'docs', 'screenshots');
+const screenshotsDir = process.env.VIRTUAL_ASSISTANT_SCREENSHOTS_DIR ?? join(repoRoot, 'docs', 'screenshots');
 const manifestPath = join(screenshotsDir, 'manifest.json');
 mkdirSync(outDir, { recursive: true });
 
@@ -82,7 +82,7 @@ function resolveShot(tag: string): string | null {
   return null;
 }
 
-const ARCH_IMAGE = join(repoRoot, 'docs', 'diagrams', 'rendered', 'd3-2-assistiq-architecture.dark.png');
+const ARCH_IMAGE = join(repoRoot, 'docs', 'diagrams', 'rendered', 'd3-2-virtual-assistant-architecture.dark.png');
 
 // ---------------------------------------------------------------------------
 // Geometry model (records everything for lint + HTML preview)
@@ -267,7 +267,15 @@ function text(S: SlideCtx, content: string | Run[], f: Frame, o: TextOpts): void
 
 function image(S: SlideCtx, path: string, f: Frame, o: { label: string; group?: string }): void {
   S.els.push({ kind: 'image', path, ...f, label: o.label, group: o.group });
-  S.slide.addImage({ path, x: f.x, y: f.y, w: f.w, h: f.h, sizing: { type: 'contain', w: f.w, h: f.h } });
+  S.slide.addImage({
+    path,
+    altText: o.label,
+    x: f.x,
+    y: f.y,
+    w: f.w,
+    h: f.h,
+    sizing: { type: 'contain', w: f.w, h: f.h },
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -351,7 +359,7 @@ const money = (n: number) => `$${(n / 1000).toFixed(1)}K`;
   text(S, `${PRODUCT_NAME}: An Agentic\nBenefits Concierge`, { x: MARGIN, y: 1.55, w: 6.2, h: 1.9 }, {
     label: 'title', font: 'heading', size: 40, bold: true, color: P.text, group: 'left', lineSpacingMultiple: 1.02,
   });
-  text(S, `A working prototype on the ${PLATFORM_NAME} agent platform — where governance is the visible feature, not the fine print.`, { x: MARGIN, y: 3.62, w: 5.9, h: 0.75 }, {
+  text(S, `A working prototype on ${PLATFORM_NAME} — where governance is the visible feature, not the fine print.`, { x: MARGIN, y: 3.62, w: 5.9, h: 0.75 }, {
     label: 'subtitle', font: 'body', size: 14, color: P.textSecondary, group: 'left', lineSpacingMultiple: 1.2,
   });
   rect(S, { x: MARGIN, y: 4.62, w: 2.62, h: 0.42 }, {
@@ -379,7 +387,7 @@ const money = (n: number) => `$${(n / 1000).toFixed(1)}K`;
     {
       title: 'What I led',
       items: [
-        'Platform-first strategy: build Helix once, then ship AssistIQ on it',
+        'Platform-first strategy: build Agentic Platform once, then ship Virtual Assistant on it',
         'A builder-PM team across engine, experience, governance, and evals',
         'Governance-first operating model: risk-tier before build, gate before ship',
         'Six specs — PRD, architecture, guardrails, acceptance, risk, evals',
@@ -569,7 +577,7 @@ const money = (n: number) => `$${(n / 1000).toFixed(1)}K`;
     label: 'role-left-title', group: lg, font: 'heading', size: 15, bold: true, color: P.text,
   });
   bullets(S, { x: MARGIN + 0.28, y: 2.42, w: colW - 0.56 }, [
-    'The platform bet: convinced the org to build Helix before AssistIQ — one governed runtime for every future agent',
+    'The platform bet: convinced the org to build Agentic Platform before Virtual Assistant — one governed runtime for every future agent',
     'Led the builder-PM team: agent engine, member experience, governance surfaces, and the eval pipeline as one roadmap',
     'Wrote the spec stack: PRD, architecture, 26-guardrail catalog, acceptance criteria, risk register, eval plan',
     'Ran reviews with security, compliance, and clinical-adjacent stakeholders — governance objections became requirements',
@@ -610,7 +618,7 @@ const money = (n: number) => `$${(n / 1000).toFixed(1)}K`;
 // ---------------------------------------------------------------------------
 {
   const S = newSlide();
-  header(S, '06 · THE PLATFORM BET', `Why we built ${PLATFORM_NAME} before AssistIQ`);
+  header(S, '06 · THE PLATFORM BET', `Why we built ${PLATFORM_NAME} before Virtual Assistant`);
   text(S, 'The concierge is one agent. The company will ship dozens. Building the runtime, gateway, policy engine, and eval pipeline first turns every future agent into a configuration exercise instead of a compliance project.', { x: MARGIN, y: 1.5, w: CONTENT_W, h: 0.62 }, {
     label: 'bet-lede', font: 'body', size: 12.5, color: P.textSecondary, lineSpacingMultiple: 1.2,
   });
@@ -641,7 +649,7 @@ const money = (n: number) => `$${(n / 1000).toFixed(1)}K`;
       });
     }
   });
-  text(S, 'AssistIQ is the proof: the first product on the platform, and the pattern for the next ten.', { x: MARGIN, y: 6.42, w: CONTENT_W, h: 0.4 }, {
+  text(S, 'Virtual Assistant is the proof: the first product on the platform, and the pattern for the next ten.', { x: MARGIN, y: 6.42, w: CONTENT_W, h: 0.4 }, {
     label: 'bet-close', font: 'body', size: 12, italic: true, color: P.textSecondary, align: 'center', valign: 'middle',
   });
 }
@@ -651,8 +659,8 @@ const money = (n: number) => `$${(n / 1000).toFixed(1)}K`;
 // ---------------------------------------------------------------------------
 {
   const S = newSlide();
-  header(S, '07 · ARCHITECTURE', `AssistIQ on ${PLATFORM_NAME} — four layers, one governed gateway`);
-  text(S, 'UI (A2UI chat/voice) → orchestration (SENSE–PLAN–ACT–REFLECT) → specialist sub-agents via MCP servers → mocked H&B APIs, wrapped in platform services: identity, policy-as-code, content safety, observability, evals.', { x: MARGIN, y: 1.42, w: CONTENT_W, h: 0.5 }, {
+  header(S, '07 · ARCHITECTURE', `Virtual Assistant on ${PLATFORM_NAME}`);
+  text(S, 'Four layers, one governed gateway. UI (A2UI chat/voice) → orchestration (SENSE–PLAN–ACT–REFLECT) → specialist sub-agents via MCP servers → mocked H&B APIs, wrapped in identity, policy-as-code, content safety, observability, and eval services.', { x: MARGIN, y: 1.42, w: CONTENT_W, h: 0.5 }, {
     label: 'arch-caption', font: 'body', size: 10.5, color: P.textSecondary, lineSpacingMultiple: 1.12,
   });
   const f = { x: 0.55, y: 2.0, w: SLIDE_W - 1.1, h: 4.85 };
@@ -660,7 +668,7 @@ const money = (n: number) => `$${(n / 1000).toFixed(1)}K`;
     rect(S, f, { label: 'arch-frame', group: 'arch', fill: P.bgDeep, radius: 0.09, lineColor: P.border, lineWidth: 1 });
     image(S, ARCH_IMAGE, { x: f.x + 0.07, y: f.y + 0.07, w: f.w - 0.14, h: f.h - 0.14 }, { label: 'arch-img', group: 'arch' });
   } else {
-    shot(S, 'architecture-d3-2', f, 'Full-bleed export of diagram D3-2: AssistIQ on Helix — UI, orchestration, sub-agents & memory, H&B APIs, platform services ring');
+    shot(S, 'architecture-d3-2', f, 'Full-bleed export of diagram D3-2: Virtual Assistant on Agentic Platform — UI, orchestration, sub-agents & memory, H&B APIs, platform services ring');
   }
 }
 
@@ -721,7 +729,7 @@ const money = (n: number) => `$${(n / 1000).toFixed(1)}K`;
   const s1 = SCENARIOS[0]!;
   header(S, '09 · SCENARIO S1', `Life event — divorce: ${s1.before.toLowerCase()} → ${s1.after.toLowerCase()}`);
   const lw = 6.1;
-  text(S, 'The same member, re-run through AssistIQ:', { x: MARGIN, y: 1.55, w: lw, h: 0.32 }, {
+  text(S, 'The same member, re-run through Virtual Assistant:', { x: MARGIN, y: 1.55, w: lw, h: 0.32 }, {
     label: 's1-lede', font: 'body', size: 12, color: P.textSecondary,
   });
   bullets(S, { x: MARGIN, y: 1.98, w: lw }, [
@@ -741,7 +749,7 @@ const money = (n: number) => `$${(n / 1000).toFixed(1)}K`;
     label: 's1-beforeafter', group: bandG, font: 'heading', size: 14, align: 'center', valign: 'middle', color: P.text,
   });
   shot(S, 'checklist-card', { x: 7.05, y: 1.62, w: 2.7, h: 5.1 }, 'A2UI checklist card: 30-day countdown, four QLE actions');
-  shot(S, 'mockup-proactive', { x: 9.93, y: 1.62, w: 2.7, h: 5.1 }, 'Phone mockup: the proactive opener — AssistIQ speaks first');
+  shot(S, 'mockup-proactive', { x: 9.93, y: 1.62, w: 2.7, h: 5.1 }, 'Phone mockup: the proactive opener — Virtual Assistant speaks first');
 }
 
 // ---------------------------------------------------------------------------
@@ -1259,10 +1267,10 @@ const money = (n: number) => `$${(n / 1000).toFixed(1)}K`;
     text(S, 'Repo & live demo', { x: x + 0.26, y: 1.88, w: colW - 0.52, h: 0.34 }, {
       label: 'apx-repo-t', group: g, font: 'heading', size: 14, bold: true, color: P.text,
     });
-    text(S, 'github.com/<user>/assistiq-portfolio', { x: x + 0.26, y: 2.32, w: colW - 0.52, h: 0.3 }, {
-      label: 'apx-repo-link', group: g, font: 'mono', size: 10, color: P.tealBright,
+    text(S, 'github.com/kashifsmerchant/virtual-assistant-portfolio', { x: x + 0.26, y: 2.32, w: colW - 0.52, h: 0.58 }, {
+      label: 'apx-repo-link', group: g, font: 'mono', size: 9.5, color: P.tealBright,
     });
-    bullets(S, { x: x + 0.26, y: 2.78, w: colW - 0.52 }, [
+    bullets(S, { x: x + 0.26, y: 2.98, w: colW - 0.52 }, [
       'pnpm i && pnpm dev — offline, zero API keys, fully mocked',
       'Six scripted scenarios at /demo',
       'Governance console at /governance (kill switch lives here)',
@@ -1298,7 +1306,7 @@ const money = (n: number) => `$${(n / 1000).toFixed(1)}K`;
     bullets(S, { x: x + 0.26, y: 3.62, w: colW - 0.52 }, [
       'All personas, cards, claims, and plan documents are synthetic',
       [{ text: 'The support line shown everywhere is fictional:\n' }, { text: SUPPORT_LINE, font: 'mono', size: 9.5, color: P.text }],
-      'Platform and product names (Helix, AssistIQ) are original to this portfolio',
+      'Platform and product names (Agentic Platform, Virtual Assistant) are original to this portfolio',
     ], { group: g, size: 9.5, itemH: 0.66, gap: 0.08 });
     text(S, 'THANK YOU', { x: x + 0.26, y: 5.85, w: colW - 0.52, h: 0.4 }, {
       label: 'apx-thanks', group: g, font: 'mono', size: 11, color: P.teal, charSpacing: 3, valign: 'middle',
@@ -1462,9 +1470,9 @@ writeFileSync(join(outDir, 'preview.html'), previewHtml());
 const usedTags = ['hero', 'trace-allow', 'trace-deny', 'killswitch-deny', 'governance-console', 'eval-dashboard', 'checklist-card', 'mockup-proactive', 'mockup-confirmation'];
 const embedded = usedTags.filter((t) => resolveShot(t) !== null);
 
-await pptx.writeFile({ fileName: join(outDir, 'AssistIQ-Portfolio-Review.pptx') });
-console.log(`[deck] wrote deck/dist/AssistIQ-Portfolio-Review.pptx — ${slides.length} slides`);
+await pptx.writeFile({ fileName: join(outDir, 'Virtual-Assistant-Portfolio-Review.pptx') });
+console.log(`[deck] wrote deck/dist/Virtual-Assistant-Portfolio-Review.pptx — ${slides.length} slides`);
 console.log(`[deck] geometry lint: 0 errors, ${warnings.length} warning(s)`);
 console.log(`[deck] screenshots embedded: ${embedded.length}/${usedTags.length}${embedded.length ? ` (${embedded.join(', ')})` : ' (all rendering as tagged slots — Phase 2 writes docs/screenshots/manifest.json and re-runs this build)'}`);
 console.log(`[deck] architecture diagram: ${existsSync(ARCH_IMAGE) ? 'embedded from docs/diagrams/rendered' : 'slot (d3-2 not rendered yet)'}`);
-console.log('[deck] QA preview written to deck/dist/preview.html (render PNGs via: pnpm --filter @assistiq/deck preview)');
+console.log('[deck] QA preview written to deck/dist/preview.html (render PNGs via: pnpm --filter @virtual-assistant/deck preview)');

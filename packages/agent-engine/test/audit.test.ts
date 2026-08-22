@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_ENGINE_CONFIG, TOOLS, validateAuditEvent } from '@assistiq/contracts';
+import { DEFAULT_ENGINE_CONFIG, TOOLS, validateAuditEvent } from '@virtual-assistant/contracts';
 import { InMemoryAuditBus } from '../src/audit-bus';
 import { GovernedSession } from '../src/internal/governed-session';
 

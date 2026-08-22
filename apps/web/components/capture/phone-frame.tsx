@@ -39,12 +39,12 @@ export function PhoneStatusBar() {
 export function PhoneChatHeader() {
   return (
     <div className="flex items-center gap-2.5 border-b border-navy-600 px-4 pb-3 pt-2">
-      <span className="flex h-9 w-9 items-center justify-center rounded-aiq-md bg-teal-600 font-heading text-sm font-bold text-navy-950">
-        IQ
+      <span className="flex h-9 w-9 items-center justify-center rounded-va-md bg-teal-600 font-heading text-sm font-bold text-navy-950">
+        VA
       </span>
       <div className="min-w-0">
         <p className="font-heading text-sm font-bold text-ink">
-          Assist<span className="text-teal-400">IQ</span>
+          Virtual <span className="text-teal-400">Assistant</span>
         </p>
         <p className="flex items-center gap-1 text-[11px] text-ink-3">
           <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
@@ -67,7 +67,7 @@ export function PhoneInputBar() {
         <Plus className="h-4 w-4" />
       </span>
       <span className="flex h-9 min-w-0 flex-1 items-center rounded-full border border-navy-600 bg-navy-900 px-3.5 text-sm text-ink-4">
-        Message AssistIQ…
+        Message Virtual Assistant…
       </span>
       <span className="flex h-8 w-8 items-center justify-center text-ink-3">
         <Mic className="h-4 w-4" />
@@ -83,7 +83,7 @@ export function PhoneAgentRow({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex gap-2 px-3.5">
       <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-navy-700 font-mono text-[9px] font-bold text-teal-400">
-        IQ
+        VA
       </span>
       <div className="min-w-0 flex-1 space-y-2.5">{children}</div>
     </div>
@@ -93,7 +93,7 @@ export function PhoneAgentRow({ children }: { children: React.ReactNode }) {
 export function PhoneMemberBubble({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex justify-end px-3.5">
-      <p className="max-w-[80%] rounded-aiq-lg rounded-br-aiq-sm bg-teal-700 px-3.5 py-2 text-sm leading-relaxed text-ink shadow-card">
+      <p className="max-w-[80%] rounded-va-lg rounded-br-va-sm bg-teal-700 px-3.5 py-2 text-sm leading-relaxed text-ink shadow-card">
         {children}
       </p>
     </div>

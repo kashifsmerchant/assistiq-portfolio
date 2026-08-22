@@ -6,7 +6,7 @@ import {
   type PolicyDef,
   type PolicyEvaluation,
   type PolicyId,
-} from '@assistiq/contracts';
+} from '@virtual-assistant/contracts';
 
 /**
  * L3 — Cedar-semantics policy engine. Evaluates the POLICY_INVENTORY (data,

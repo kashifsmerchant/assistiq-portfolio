@@ -19,8 +19,8 @@ import {
   type ScenarioId,
   type ToolCallTrace,
   type ToolId,
-} from '@assistiq/contracts';
-import { MockApiError, MockApis, memberById } from '@assistiq/mock-apis';
+} from '@virtual-assistant/contracts';
+import { MockApiError, MockApis, memberById } from '@virtual-assistant/mock-apis';
 import {
   ConsentRecorder,
   DESTRUCTIVE_TOOLS,
