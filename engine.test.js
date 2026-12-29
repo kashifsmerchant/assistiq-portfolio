@@ -30,6 +30,27 @@ test('a pending move has no side effects until its single approval', () => {
   assert.equal(s.respond(request, true).reason, 'REPLAY');
 });
 
+test('retries preserve the prior outcome and a new case starts with the original time', () => {
+  for (const accepted of [true, false]) {
+    const request = fixture(), s = session();
+    request.proposal.slot = 'Fri 16:00';
+    s.review(request);
+    s.respond(request, accepted);
+    const expectedCurrent = accepted ? 'Fri 16:00' : original;
+    for (const retryChoice of [true, false]) {
+      const retry = s.respond(request, retryChoice);
+      assert.equal(retry.reason, 'REPLAY');
+      assert.equal(retry.current, expectedCurrent);
+      assert.deepEqual(retry.actions, []);
+      assert.equal(retry.audit.calls, 0);
+      const oracle = { expected: 'REPLAY', expectedCurrent };
+      assert.deepEqual(score(oracle, retry), []);
+      assert.deepEqual(score(oracle, { ...retry, current: 'Fri 10:00' }), ['Final state']);
+    }
+    assert.equal(s.review(fixture()).current, original);
+  }
+});
+
 test('a changed action cannot inherit a review', () => {
   const s = session();
   s.review(fixture());

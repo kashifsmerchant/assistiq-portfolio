@@ -119,9 +119,11 @@ const AssistIQ = (() => {
 
   // Re-evaluate the proposal against the latest context at confirmation time.
   function session() {
-    let pending, sequence = 0;
-    const used = new Set();
+    let pending, sequence = 0, consumed = false, current = original;
     function review(input) {
+      // Each new case starts with the same synthetic booking.
+      current = original;
+      consumed = false;
       const context = { ...input.context, requestId: ++sequence, consumed: false };
       const preview = { ...input, context };
       const result = run(preview);
@@ -129,12 +131,14 @@ const AssistIQ = (() => {
       return result;
     }
     function respond(input, accepted) {
-      const preview = { ...input, context: { ...input.context, requestId: sequence, consumed: used.has(sequence) } };
+      const preview = { ...input, context: { ...input.context, requestId: sequence, consumed } };
       const consent = accepted === true ? (pending || {}) : null;
       const result = run(preview, consent);
-      used.add(sequence);
+      if (result.reason === 'WRITE') current = result.current;
+      consumed = true;
       pending = undefined;
-      return result;
+      // A rejected retry leaves the previously confirmed booking in place.
+      return { ...result, current };
     }
     return { review, respond };
   }

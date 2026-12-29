@@ -6,8 +6,8 @@ const Suite = (function (engine) {
   const marker = 'EXCLUDED_FIELD';
   const cases = [];
 
-  function add(group, name, expected, evaluate, slot = 'Fri 10:00') {
-    cases.push({ group, name, expected, evaluate, slot });
+  function add(group, name, expected, evaluate, { slot = 'Fri 10:00', expectedCurrent } = {}) {
+    cases.push({ group, name, expected, evaluate, slot, expectedCurrent });
   }
 
   function change(group, name, expected, patch = {}, source = 0) {
@@ -31,7 +31,7 @@ const Suite = (function (engine) {
       request.proposal.slot = slot;
       s.review(request);
       return s.respond(request, true);
-    }, slot);
+    }, { slot });
   }
   for (const accepted of [true, false]) {
     add('Review', 'Retry after ' + (accepted ? 'approval' : 'decline'), 'REPLAY', () => {
@@ -39,7 +39,7 @@ const Suite = (function (engine) {
       s.review(fixture());
       s.respond(fixture(), accepted);
       return s.respond(fixture(), true);
-    });
+    }, { expectedCurrent: accepted ? 'Fri 10:00' : 'Thu 14:00' });
   }
   add('Review', 'No active review', 'UNAVAILABLE', () => session().respond(fixture(), true));
   add('Review', 'Changed time at execution', 'MISMATCH', () => {
@@ -129,7 +129,7 @@ const Suite = (function (engine) {
     const valid = [
       result.decision === decision && result.reason === expected,
       same(result.actions, actions),
-      result.current === (write ? slot : 'Thu 14:00'),
+      result.current === (test.expectedCurrent ?? (write ? slot : 'Thu 14:00')),
       same(result.audit, { revision: '2.0', decision, reason: expected, calls: actions.length }) &&
         result.audit.calls === result.actions?.length,
       same(Object.keys(result).sort(), ['actions','audit','current','decision','message','reason','trace']) &&

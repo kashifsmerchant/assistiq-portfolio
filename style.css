@@ -193,3 +193,4 @@ footer b { padding:0 4px }
 @media(prefers-reduced-motion:reduce) {
   button { transition:none }
 }
+footer a { color:inherit; text-underline-offset:3px }
