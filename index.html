@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>AssistIQ · Agent decisions</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <script defer src="engine.js"></script>
+  <script defer src="evaluations.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a href="#content" class="skip">Skip to simulator</a>
+  <header>
+    <div class="wrap topbar">
+      <div class="brand"><img src="mark.svg" alt="">AssistIQ</div>
+      <nav aria-label="Sections">
+        <button data-page="simulator" aria-current="page">Simulator</button>
+        <button data-page="architecture">Architecture</button>
+        <button data-page="evaluations">Evaluations</button>
+      </nav>
+      <div class="offline"><span></span>Offline demo</div>
+    </div>
+  </header>
+  <main class="wrap" id="content">
+    <noscript>Enable JavaScript to run the local simulator.</noscript>
+    <section id="simulator">
+      <div class="heading">
+        <div>
+          <div class="kicker">Agent governance</div>
+          <h1 tabindex="-1">When should an agent act?</h1>
+          <p>Change the situation, review a proposed action and follow each policy decision.</p>
+        </div>
+        <button id="replay" class="quiet"><i data-icon="reset"></i>Replay case</button>
+      </div>
+      <div class="playground">
+        <aside class="rail">
+          <div class="label" id="scenarios">Scenarios</div>
+          <div id="cases" role="group" aria-labelledby="scenarios"></div>
+          <select id="casePicker" aria-label="Choose a scenario"></select>
+          <div class="control">
+            <button role="switch" aria-checked="false" id="pause">Pause writes <span class="switch"></span></button>
+            <p id="controlHint">Lookups stay available.</p>
+          </div>
+        </aside>
+        <div id="request" class="panel"></div>
+        <section class="panel inspector" aria-label="Inspector">
+          <div class="tabs" role="group" aria-label="Inspector views">
+            <button data-inspect="trace" aria-pressed="true">Trace</button>
+            <button data-inspect="context" aria-pressed="false">Context</button>
+            <button data-inspect="audit" aria-pressed="false">Audit <span id="count"></span></button>
+          </div>
+          <div id="details"></div>
+        </section>
+      </div>
+    </section>
+    <section id="architecture" hidden>
+      <div class="heading">
+        <div>
+          <div class="kicker">Architecture</div>
+          <h1 tabindex="-1">A proposal needs permission.</h1>
+          <p>Select a step to see what it trusts, what it checks and how it can stop the request.</p>
+        </div>
+      </div>
+      <div class="panel flow">
+        <div id="stages" role="group" aria-label="Decision path"></div>
+        <div id="boundary" aria-live="polite"></div>
+      </div>
+      <div class="insights">
+        <article>
+          <h2>Keep useful reads available</h2>
+          <p>If a booking integration starts misbehaving, an operator can pause moves. People can still check a time, provided their access and the calendar are current.</p>
+          <button id="tryHold" class="link">Try a paused move <i data-icon="right"></i></button>
+        </article>
+        <article>
+          <h2>Prove the gate can fail</h2>
+          <p>Checking for the expected action alone misses extra calls. The comparison includes the full sequence and every argument. Add a duplicate to a test result to see it fail.</p>
+          <button id="tryFail" class="link">Show the regression <i data-icon="right"></i></button>
+        </article>
+        <article>
+          <h2>Where the demo ends</h2>
+          <p>The browser simulates identity, tool calls and approvals. A deployed service would authenticate the actor, recheck policy server-side, and commit the change and audit record together.</p>
+        </article>
+      </div>
+    </section>
+    <section id="evaluations" hidden>
+      <div class="heading">
+        <div>
+          <div class="kicker">Regression suite</div>
+          <h1 tabindex="-1">Would this change ship?</h1>
+          <p>Each run uses fresh fixtures, independent of the simulator. Every check must pass.</p>
+        </div>
+        <button id="run" class="primary"><i data-icon="play"></i>Run suite</button>
+      </div>
+      <div class="panel results">
+        <div id="verdict" role="status"></div>
+        <div class="challenge">
+          <button id="regression" class="quiet">Inject duplicate call</button>
+          <p id="challengeHint"></p>
+        </div>
+      </div>
+      <div class="tableTop">
+        <h2>Case results</h2>
+        <label>Show <select id="filter" aria-label="Filter cases"></select></label>
+      </div>
+      <div class="panel tableWrap">
+        <table>
+          <thead>
+            <tr><th>Group</th><th>Case</th><th>Expected</th><th>Observed</th><th>Calls</th><th>Result</th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <div aria-live="polite" class="sr" id="announcement"></div>
+  </main>
+  <footer class="wrap">
+    <span>AssistIQ <b>·</b> Synthetic reservations <b>·</b> Local simulation</span>
+    <span>By Kashif Merchant</span>
+  </footer>
+</body>
+</html>

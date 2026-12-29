@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -7 440 154" fill="none" role="img" aria-label="Isometric illustration of a studio with a camera, lights and curved backdrop">
+  <defs>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r=".7" fill="#556b58" opacity=".33"/>
+    </pattern>
+    <linearGradient id="paper" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#f9ffdb"/><stop offset="1" stop-color="#d1ebaf"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#ffdda4"/><stop offset="1" stop-color="#ffa880"/>
+    </linearGradient>
+    <g id="stand" stroke="#174c40" stroke-width="1.7" stroke-linecap="round">
+      <path d="M0 0v37m-9 2 9-10 10 8M0 30l1 14"/>
+      <path d="M-3 15h6v4h-6z" fill="#174c40"/>
+    </g>
+  </defs>
+  <rect y="-7" width="440" height="154" fill="#e5edda"/><rect y="-7" width="440" height="154" fill="url(#dots)"/>
+  <g stroke="#728d79" opacity=".65" stroke-dasharray="3 4">
+    <path d="m32 52 164 82m-127-8L298 10m-47 123 147-75m-214-45 214 107"/>
+  </g>
+  <g stroke="#215343" stroke-width="1.4" stroke-linejoin="round">
+    <path d="m124 79 105-53 102 51v6l-105 53-102-51z" fill="#81ad8b"/>
+    <path d="m124 79 105-53 102 51-105 53z" fill="#fbfbeb"/>
+    <path d="M139 72V28L187 4v44l-48 24Z" fill="#b5d9bb"/>
+    <path d="M145 63V32l35-18v31l-35 18Z" fill="#ffffeb"/>
+    <path d="M162 23v31m-17-6 35-18M226 130v6"/>
+    <path d="M211 12 276 44v22c0 10-5 15-16 21l-37 19-65-32 37-19c11-6 16-11 16-21z" fill="url(#paper)"/>
+    <path d="M211 9 278 42v4l-67-33z" fill="#154d41"/>
+    <path d="M211 10v35m67-2v36"/>
+    <ellipse cx="223" cy="75" rx="17" ry="6" fill="#abc999" stroke="none"/>
+    <path d="M211 56h20v17c0 6-20 6-20 0z" fill="url(#light)"/>
+    <ellipse cx="221" cy="56" rx="10" ry="4.4" fill="#ffdda4"/>
+    <use href="#stand" x="166" y="41"/>
+    <path d="m149 34 10-12 19 1 7 16-10 12-19-1z" fill="#164c40"/>
+    <path d="m156 33 8-10 14 1 7 15-9 12-14-2z" fill="#fffef2"/>
+    <use href="#stand" x="291" y="47"/>
+    <path d="m298 30-20-6-9 18 5 13 20 6 9-18z" fill="#164c40"/>
+    <path d="m282 26-13 16 5 13 11 3 9-17-6-13Z" fill="#fffef2"/>
+    <path d="m187 104 10-11 11 7m-11-19v12l1 15" stroke-width="2"/>
+    <path d="m185 79 8-4 15 7v9l-8 4-15-7Z" fill="#164c40"/>
+    <path d="m198 77 9-5 5 3v6l-7 4-7-3Z" fill="#527d67"/>
+    <path d="m185 79 15 7v9m0-9 8-4" stroke="#9cbea2"/>
+    <circle cx="192" cy="86" r="2" fill="#ffb37d"/>
+    <path d="M306 79v-8m-4 4h8M117 47v-8m-4 4h8M101 99v-6m-3 3h6M359 77v-6m-3 3h6"/>
+  </g>
+</svg>
